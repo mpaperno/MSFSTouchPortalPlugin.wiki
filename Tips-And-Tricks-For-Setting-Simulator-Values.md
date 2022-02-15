@@ -1,5 +1,9 @@
 # Tips And Tricks For Setting Simulator Values
 
+## 16383
+
+You will see the value +/-`16383` appear often, which is a common range for various simulator "set" commands, especially for things like control surfaces and levers.  Typically this translates to some percentage value within the simulator (eg. `-16383` aileron deflection is 100% to the left, or technically "-100%"). So it usually helps to translate the awkward `16383` value to percentages, as demonstrated in various examples below.
+
 ### Percentage of 16383
 `16383 * (percent / 100)` or eg. for 5%: `16383 * 0.05`
 
