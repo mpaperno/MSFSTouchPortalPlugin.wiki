@@ -21,7 +21,7 @@ It is [published here](https://github.com/MobiFlight/MobiFlight-Connector/tree/m
 To use the MobiFlight events/commands, use the "Activate a Custom Simulator Event" plugin action. Just type/paste in the full event name, eg. from the list linked above, prefixed with `MobiFlight.`
 For example:
 
-    MobiFlight.AS1000_PFD_SOFTKEYS1
+    MobiFlight.AS1000_PFD_SOFTKEYS_1
 
 I'm not aware of any Mobi events that use a value. They seem mostly pre-set to perform like a "key" event.
 
