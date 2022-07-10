@@ -164,7 +164,7 @@ simulator engine as a powerful "calculator" to compute all sorts of outputs, inc
 
 - `Calculator Code` - What to execute. The calculation should return some kind of result (if you don't need a result, there's a separate Action for that).
   In this example (from HubHop), the calculation returns a Boolean true/false based on the position of the left trailing edge flaps. If you can already
-  understand what that code does, congratulations! (In any case you may find the [RPN Tips](RPN-Tips) page helpful.)
+  understand what that code does, congratulations! (In any case you may find the [RPN Tips](Reverse-Polish-Notation-Tips) page helpful.)
 - `Result Type` - This is the result type to expect from the calculation.
     - `Double` - A "real" value type with high precision. Use for any value requiring decimal-level precision.
     - `Integer` - An integral value of up to 64 bits. Use for any value requiring integer-level precision, including Boolean and Enums.
@@ -214,15 +214,17 @@ configurations automatically whenever the plugin starts.
 ## Loading Custom Definitions at Startup
 <a href="images/docs/settings-config-files.png" target="img"><img src="images/docs/settings-config-files.png" style="width: auto: height 100%;" /></a>
 
-Once you have a custom configuration file(s) saved, you can have it/them load automatically at startup of the plugin. This can be in addition to,
+Once you have custom configuration file(s) saved, you can have it/them load automatically at startup of the plugin. This can be in addition to,
 or instead of, the default configuration file. The default configuration is specified by the keyword `Default`.
 
 In the screenshot above I have specified the default config file as well as a file named `CustomStates.ini` which is my default plugin settings folder.
 - The ".ini" part is actually implied by default, so I don't need to specify it there (but it's OK to do so, or use any other file extension).
 -  You can also enter a full path to a file here if you want to use one outside of the settings folder.
 - Separate multiple entries with a comma. Any number of files can be specified.
-- If any duplicates are found when loading multiple files, the last defined version will be effective. A warning will be logged if any duplicates are
+- If any duplicates are found when loading configuration files, the last defined version will be effective. A warning will be logged if any duplicates are
   encountered (but can be ignored if the duplication is intentional).
+- From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any 
+  default ones for the same variable, they would have to be loaded after the defaults (as would be the case in the screenshot above).
 
 
 ## Editing Configuration Files Manually
@@ -253,4 +255,4 @@ the `WASimUI` desktop application. This will let you fully explore all the avail
 You could then manually "transfer" what you found to TP States.
 
 <br/><br/>
-<p align="center"><a href="https://raw.githubusercontent.com/wiki/mpaperno/WASimCommander/images/gui/wasimui-dark-new-v1005.png" target="img"><img src="https://raw.githubusercontent.com/wiki/mpaperno/WASimCommander/images/gui/wasimui-dark-new-v1005.png" style="width: 60%; height: 100%;" /></a></p>
+<p align="center"><a href="https://raw.githubusercontent.com/wiki/mpaperno/WASimCommander/images/gui/wasimui-dark-new-v1005.png" target="img"><img src="images/docs/wasimui-dark-new-v1005-60pct.png" style="width: 60%; height: 100%;" /></a></p>
