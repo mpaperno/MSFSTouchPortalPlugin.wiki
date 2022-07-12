@@ -178,6 +178,14 @@ simulator engine as a powerful "calculator" to compute all sorts of outputs, inc
 
 All the rest of the fields are as described previously.
 
+## Adding the State/Variable
+
+OK, now let's say you have one of the above actions set up and assigned to a button. 
+- You will need to push that button on the connected TP device to actually activate it.
+- Once pushed, a new State should appear in the various Touch Portal State selectors, within the category you chose for the new State.
+- If it does _not_ appear, see [Troubleshooting](#troubleshooting) section below.
+
+<!-- [ TODO: insert screenshot ] -->
 
 ## Editing and Removing States
 
@@ -226,6 +234,23 @@ In the screenshot above I have specified the default config file as well as a fi
 - From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any 
   default ones for the same variable, they would have to be loaded after the defaults (as would be the case in the screenshot above).
 
+## Troubleshooting
+
+The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day). 
+The log files are located within the plugin's installation folder, which is in Touch Portal's configuration directory:<br />
+`C:\Users<User Name>\AppData\Roaming\TouchPortal\plugins\MSFSTouchPortalPlugin\logs` folder, where `<User Name>` is your Windows user name.
+
+**If something isn't working as expected, check the log.**
+
+Another way to quickly see latest log entries is by using the provided TP States and displaying them in a button area.
+
+- _MSFS - Plugin -> Most recent plugin log messages_ (`MSFSTouchPortalPlugin.Plugin.State.LogMessages`) - Shows the last dozen logged messages. Give this
+  one a good size "button" (eg. cell size 4x3 or so).
+- _MSFS - System -> Data from most recent Simulator System Event_ (`MSFSTouchPortalPlugin.SimSystem.State.SimSystemEventData`) - Shows one line of text from the last
+  significant "simulator event." In case an error or warning is logged, the log entry with the error should show here.
+
+Lastly, you could also monitor the _MSFS - System -> Simulator System Event_ for the `Plugin Error` event. For example you could have a button light up red
+when this event happens, so you can know to go check the log.
 
 ## Editing Configuration Files Manually
 
