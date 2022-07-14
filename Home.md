@@ -6,6 +6,7 @@
 
 ## Welcome to the MSFS Touch Portal Plugin wiki!
 
+* [Assets - Pages, Buttons, & Graphics](Pages-Buttons-and-Graphics)
 * [Using Custom States and Simulator Variables](Using-Custom-States-and-Simulator-Variables)
 * [Tips And Tricks For Setting Simulator Values](Tips-And-Tricks-For-Setting-Simulator-Values)
 * [Multiple Touch Portal Device Setup](Multiple-Touch-Portal-Device-Setup)
