@@ -79,7 +79,7 @@ particular purpose.**  Think of it as a separate interface (and set of actions/b
 In fact to help clear this up some more, I've created and published a special TP page template just for this purpose. It is a template, meaning you need to edit the buttons/actions
 to actually get what you want.<br />
 You can find it over on the [Assets page](Pages-Buttons-and-Graphics).<br />
-<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor.jpeg" style="width: auto; max-width: 320px; height: 100%" /></a>
+<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_320px.jpg" /></a>
 
 ### Action Details
 

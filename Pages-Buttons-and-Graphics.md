@@ -20,15 +20,15 @@ This is the one "everyone" is missing ;-)
 
 ### Starter Page 1; 13 x 8 Layout
 - Download: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a><br />
-<a href="assets/pages/MSFS_Starter_Page_1-13x8.jpeg"><img src="assets/pages/MSFS_Starter_Page_1-13x8.jpeg" style="width: auto; max-width: 460px; height: 100%" /></a>
+<a href="assets/pages/MSFS_Starter_Page_1-13x8.jpg"><img src="assets/pages/MSFS_Starter_Page_1-13x8_460px.jpg" /></a>
 
 ### Radio Stack 1; 4 x 7 Layout (phone size)
 - Download: <a href="assets/pages/MSFS_Radio_Stack_1-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />
-<a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7.jpg" style="width: auto; max-width: 240px; height: 100%" /></a>
+<a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7_240px.jpg" /></a>
 
 ### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
 - Downlead: <a href="assets/pages/MSFS_States_Editor.tpz">MSFS_States_Editor.tpz.tpz</a><br />
-<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor.jpeg" style="width: auto; max-width: 460px; height: 100%" /></a>
+<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_460px.jpg" /></a>
 
 ---
 ## Graphics
