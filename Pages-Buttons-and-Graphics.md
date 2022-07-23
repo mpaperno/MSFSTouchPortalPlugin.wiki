@@ -27,7 +27,7 @@ This is the one "everyone" is missing ;-)
 <a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7_240px.jpg" /></a>
 
 ### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
-- Downlead: <a href="assets/pages/MSFS_States_Editor.tpz">MSFS_States_Editor.tpz.tpz</a><br />
+- Downlead: <a href="assets/pages/MSFS_States_Editor.tpz">MSFS_States_Editor.tpz</a><br />
 <a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_460px.jpg" /></a>
 
 ---
