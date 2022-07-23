@@ -4,7 +4,8 @@
   - [Background](#background)
   - [State Configuration Files](#state-configuration-files)
   - [Creating New States](#creating-new-states)
-    - [When To Create States](#when-to-create-states)
+    - [WHEN To Create States](#when-to-create-states)
+    - [WHERE To Create States](#where-to-create-states)
     - [Action Details](#action-details)
     - [Variations](#variations)
       - [Request a Variable From List](#request-a-variable-from-list)
@@ -63,12 +64,22 @@ up-front that the user interface available within Touch Portal for Actions is...
 but it certainly doesn't compare to what I would expect from a user-friendly editor UI. Especially since to actually activate anything you need to use the connected
 device to push a button. That said, it _is_ possible to do all the editing from within TP.
 
-### When To Create States
+### WHEN To Create States
 
 This is a separate heading because it is important to understand.  **Once a new State is created (by requesting a new variable), it will persist
 for the duration of the plugin's run time.**  That is, until the plugin exits for any reason (like a TP restart). All the actions below just need to be
 activated once (per run time).  Or if you want to edit a variable/State you already requested.  Otherwise, it is _very inefficient_ to submit "new" requests
 all the time (eg. as part of some other button's action), and there is no reason to do so.
+
+### WHERE To Create States
+
+This is a source of confusion for some. **All the actions described below should go on some temporary (or dedicated) button, or set of buttons, which are only going to be used for this
+particular purpose.**  Think of it as a separate interface (and set of actions/buttons) just for setting up your variables/states.
+
+In fact to help clear this up some more, I've created and published a special TP page template just for this purpose. It is a template, meaning you need to edit the buttons/actions
+to actually get what you want.<br />
+You can find it over on the [Assets page](Pages-Buttons-and-Graphics).<br />
+<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor.jpeg" style="width: auto; max-width: 320px; height: 100%" /></a>
 
 ### Action Details
 
@@ -180,7 +191,7 @@ All the rest of the fields are as described previously.
 
 ## Adding the State/Variable
 
-OK, now let's say you have one of the above actions set up and assigned to a button. 
+OK, now let's say you have one of the above actions set up and assigned to a button.
 - You will need to push that button on the connected TP device to actually activate it.
 - Once pushed, a new State should appear in the various Touch Portal State selectors, within the category you chose for the new State.
 - If it does _not_ appear, see [Troubleshooting](#troubleshooting) section below.
@@ -231,12 +242,12 @@ In the screenshot above I have specified the default config file as well as a fi
 - Separate multiple entries with a comma. Any number of files can be specified.
 - If any duplicates are found when loading configuration files, the last defined version will be effective. A warning will be logged if any duplicates are
   encountered (but can be ignored if the duplication is intentional).
-- From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any 
+- From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any
   default ones for the same variable, they would have to be loaded after the defaults (as would be the case in the screenshot above).
 
 ## Troubleshooting
 
-The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day). 
+The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day).
 The log files are located within the plugin's installation folder, which is in Touch Portal's configuration directory:<br />
 `C:\Users<User Name>\AppData\Roaming\TouchPortal\plugins\MSFSTouchPortalPlugin\logs` folder, where `<User Name>` is your Windows user name.
 

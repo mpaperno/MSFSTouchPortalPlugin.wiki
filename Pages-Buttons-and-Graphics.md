@@ -5,48 +5,32 @@ All the `tp*` file types are for direct import into Touch Portal (pages, buttons
 
 You may need to right-click (context menu) on the links and "Save As.." for the downloads to work properly. Also `.tpz` is often registered to open with Kindle.
 
+**Please Help Expand This Collection!**  We need more examples and useful pages.
+
 ---
 ## Buttons
 
-<table>
-<tr>
-  <th>The Connect Button</th>
-</tr>
-<tr>
-  <td>This is the one "everyone" is missing ;-)</td>
-</tr>
-<tr>
-  <td><a href="assets/buttons/MSFS_Connection_Status_button.tpb">MSFS_Connection_Status_button.tpb</a></td>
-</tr>
-<tr>
-  <td align="center"><img src="assets/buttons/MSFS_Connection_Status_button.jpg"/></td>
-</tr>
-</table>
-
-
-
+### The Connect Button
+This is the one "everyone" is missing ;-)
+- Download: <a href="assets/buttons/MSFS_Connection_Status_button.tpb">MSFS_Connection_Status_button.tpb</a><br />
+<img src="assets/buttons/MSFS_Connection_Status_button.jpg"/>
 
 ---
 ## Pages
-<table>
-<tr>
-  <th>Starter Page 1; 13 x 8 Layout</th>
-  <th>Radio Stack 1; 4 x 7 Layout (phone size)</th>
-</tr>
-<tr>
-  <td align="center"><a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a></td>
-  <td align="center"><a href="assets/pages/MSFS_Radio_Stack_1-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a></td>
-</tr>
-<tr>
-  <td align="center" valign="top">
-    <a href="assets/pages/MSFS_Starter_Page_1-13x8.jpeg"><img src="assets/pages/MSFS_Starter_Page_1-13x8.jpeg" style="width: auto; max-width: 460px; height: 100%" /></a>
-  </td>
-  <td align="center" valign="top">
-    <a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7.jpg" style="width: auto; max-width: 240px; height: 100%" /></a>
-  </td>
-</tr>
-</table>
 
+### Starter Page 1; 13 x 8 Layout
+- Download: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a><br />
+<a href="assets/pages/MSFS_Starter_Page_1-13x8.jpeg"><img src="assets/pages/MSFS_Starter_Page_1-13x8.jpeg" style="width: auto; max-width: 460px; height: 100%" /></a>
+
+### Radio Stack 1; 4 x 7 Layout (phone size)
+- Download: <a href="assets/pages/MSFS_Radio_Stack_1-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />
+<a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7.jpg" style="width: auto; max-width: 240px; height: 100%" /></a>
+
+### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
+- Downlead: <a href="assets/pages/MSFS_States_Editor.tpz">MSFS_States_Editor.tpz.tpz</a><br />
+<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor.jpeg" style="width: auto; max-width: 460px; height: 100%" /></a>
+
+---
 ## Graphics
 
 ### Replacement for HiDTH's _FltSim-msfs2020-Control_ page backgrounds.
