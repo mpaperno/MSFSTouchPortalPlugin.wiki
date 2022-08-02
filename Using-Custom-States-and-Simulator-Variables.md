@@ -16,6 +16,7 @@
     - [Save Variable Definitions To File](#save-variable-definitions-to-file)
     - [Load Variable Definitions From File](#load-variable-definitions-from-file)
   - [Loading Custom Definitions at Startup](#loading-custom-definitions-at-startup)
+  - [Local ('L') Type Variables - Considerations](#local-l-type-variables---considerations)
   - [Editing Configuration Files Manually](#editing-configuration-files-manually)
   - [Future Direction](#future-direction)
 <!--/TOC-->
@@ -218,14 +219,14 @@ configurations automatically whenever the plugin starts.
 - You can choose to save either only the custom variables you have added, or all the variables/States (including the
   ones from the default _States.ini_ configuration). You may choose the latter option if you are not going to use the default file at all, but still want to
   keep some of those definitions.
-- You will need to type of paste in a file name here as well, or a full path to one (because TP file selector doesn't let you create
-  a new file). As it says there, the default file path is the "user configuration" folder, which as mentioned by default is in the current users's
+- You will need to type of paste in a file name here as well, or a full path to one. You could also use a dynamic variable value as part, or all, of the file name.
+  The default file path is the "user configuration" folder, which as mentioned by default is in the current users's
   _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 
 ### Load Variable Definitions From File
 <a href="images/docs/action-load-vars.png" target="img"><img src="images/docs/action-load-vars.png" style="width: auto: height 100%;" /></a>
-- Here you can just click the `...` button and select a file. The tradeoff is that you can't just type or paste in a name... you _must_ select a file.
-  To make it even better, it will _seem_ like you can just type in a name there, but TP won't save it after you close the button editor.
+- You will need to type of paste in a file name here, or a full path to one. You could also use a dynamic variable value as part, or all, of the file name. The default file path is, again, the "user configuration" folder, which by default is in the current users's
+  _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 - Once this action is activated, the file will be loaded and the variables/States in it will be registered. Same as in the _Editing_ section above,
   any existing variables/States with the same name will be replaced. Note that you do _not_ need to be connected to the Simulator to load definition files.
 
@@ -245,6 +246,28 @@ In the screenshot above I have specified the default config file as well as a fi
 - From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any
   default ones for the same variable, they would have to be loaded after the defaults (as would be the case in the screenshot above).
 
+## Local ('L') Type Variables - Considerations
+
+The "L vars" are defined by aircraft developers, and as such are only loaded with the aircraft, or in some cases at times during
+operation of the aircraft (in response to some user action or event).
+
+The issue is that we can't really "request" (or set) these variables from the Simulator until they exist. So when you load your fancy
+new custom variable request file at startup with L var requests in it, they are likely to fail because they don't exist yet in the
+sim engine.
+
+The plugin tries to mitigate this problem, somewhat, but automatically trying to re-submit any requests for L vars when either the
+airplane model changes or a new flight is loaded. So if there are any requests which failed previously, they will be attempted again.
+
+This is helpful but not perfect, because as mentioned, L vars can really be created at any time (in fact you can create your own with
+the plugin's actions as well). So also another special Action is provided which will explicitly try to re-submit any failed L var requests
+(it's one of the options in the _MSFS - Plugin -> Connect & Update_ Action).  You could trigger this action manually with a button or
+integrate it into some logic flow.
+
+Also keep in mind you could use the "Load Variables From File" action as part of some event logic flow to load variable requests as needed.
+There is also an Action provided to clear out existing requests/states, either just your custom ones or all of them
+(it is also one of the _Connect & Update_ Action options).
+
+
 ## Troubleshooting
 
 The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day).
@@ -262,6 +285,7 @@ Another way to quickly see latest log entries is by using the provided TP States
 
 Lastly, you could also monitor the _MSFS - System -> Simulator System Event_ for the `Plugin Error` event. For example you could have a button light up red
 when this event happens, so you can know to go check the log.
+
 
 ## Editing Configuration Files Manually
 
