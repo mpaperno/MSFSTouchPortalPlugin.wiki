@@ -13,4 +13,4 @@
 * [Reverse Polish Notation Tips](Reverse-Polish-Notation-Tips)
 * [Using With MobiFlight WASM Module](Using-With-MobiFlight)
 
-Also don't forget about the [generated refrence documentation](https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/DOCUMENTATION.MD) in the repository.
+Also don't forget about the [generated refrence documentation](https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/DOCUMENTATION.md) in the repository.
