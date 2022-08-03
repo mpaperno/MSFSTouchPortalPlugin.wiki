@@ -255,7 +255,7 @@ The issue is that we can't really "request" (or set) these variables from the Si
 new custom variable request file at startup with L var requests in it, they are likely to fail because they don't exist yet in the
 sim engine.
 
-The plugin tries to mitigate this problem, somewhat, but automatically trying to re-submit any requests for L vars when either the
+The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for L vars when either the
 airplane model changes or a new flight is loaded. So if there are any requests which failed previously, they will be attempted again.
 
 This is helpful but not perfect, because as mentioned, L vars can really be created at any time (in fact you can create your own with
