@@ -1,25 +1,33 @@
 <!-- # Using Custom States and Simulator Variables -->
+<details open>
+<summary>Table of Contents</summary>
 
 <!--TOC-->
-  - [Background](#background)
-  - [State Configuration Files](#state-configuration-files)
-  - [Creating New States](#creating-new-states)
-    - [WHEN To Create States](#when-to-create-states)
-    - [WHERE To Create States](#where-to-create-states)
-    - [Action Details](#action-details)
-    - [Variations](#variations)
-      - [Request a Variable From List](#request-a-variable-from-list)
-      - [Request a Named Variable](#request-a-named-variable)
-      - [Request a Calculated Value](#request-a-calculated-value)
-  - [Editing and Removing States](#editing-and-removing-states)
-  - [Saving and Loading States](#saving-and-loading-states)
-    - [Save Variable Definitions To File](#save-variable-definitions-to-file)
-    - [Load Variable Definitions From File](#load-variable-definitions-from-file)
-  - [Loading Custom Definitions at Startup](#loading-custom-definitions-at-startup)
-  - [Local ('L') Type Variables - Considerations](#local-l-type-variables---considerations)
-  - [Editing Configuration Files Manually](#editing-configuration-files-manually)
-  - [Future Direction](#future-direction)
+- [Background](#background)
+- [State Configuration Files](#state-configuration-files)
+- [Creating New States](#creating-new-states)
+  - [WHEN To Create States](#when-to-create-states)
+  - [WHERE To Create States](#where-to-create-states)
+  - [Action Details](#action-details)
+  - [Variations](#variations)
+    - [Request a Variable From List](#request-a-variable-from-list)
+    - [Request a Named Variable](#request-a-named-variable)
+    - [Request a Calculated Value](#request-a-calculated-value)
+- [Adding the State/Variable](#adding-the-statevariable)
+- [Editing and Removing States](#editing-and-removing-states)
+- [Saving and Loading States](#saving-and-loading-states)
+  - [Save Variable Definitions To File](#save-variable-definitions-to-file)
+  - [Load Variable Definitions From File](#load-variable-definitions-from-file)
+- [Loading Custom Definitions at Startup](#loading-custom-definitions-at-startup)
+- [Local ('L') Type Variables - Considerations](#local-l-type-variables---considerations)
+- [Using Custom Definitions with TP Pages - Export / Import](#using-custom-definitions-with-tp-pages---export--import)
+  - [Exporting Pages](#exporting-pages)
+  - [Importing \& Using In Pages](#importing--using-in-pages)
+- [Troubleshooting](#troubleshooting)
+- [Editing Configuration Files Manually](#editing-configuration-files-manually)
+- [Future Direction](#future-direction)
 <!--/TOC-->
+</details>
 
 ## Background
 
@@ -87,7 +95,7 @@ You can find it over on the [Assets page](Pages-Buttons-and-Graphics).<br />
 Here is a screenshot of one of the Actions available for adding a Simulator Variable by name, and descriptions of the fields. The other similar actions
 may have some differences but this covers the basics.
 
-<a href="images/docs/action-request-simvar-name.png" target="img"><img src="images/docs/action-request-simvar-name.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-request-simvar-name.png" target="img"><img src="images/docs/action-request-simvar-name.png" /></a>
 
 - `Variable Name` - The most obvious field is the actual variable name. In the case of Sim Vars, it would be one of the ones listed in the MSFS
   documentation (link at top).
@@ -128,7 +136,7 @@ may have some differences but this covers the basics.
 
 ### Variations
 #### Request a Variable From List
-<a href="images/docs/action-request-simvar-known.png" target="img"><img src="images/docs/action-request-simvar-known.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-request-simvar-known.png" target="img"><img src="images/docs/action-request-simvar-known.png" /></a>
 
 This is basically like the above action, the difference being that the user is presented with a list of "known" variables to choose from. These are either
 Simulator Variables, discussed before, or, if you're using the _WASimModule_ integration, one of the "Local" variables currently loaded in the simulator engine
@@ -149,7 +157,7 @@ Simulator Variables, discussed before, or, if you're using the _WASimModule_ int
 All the rest of the fields are as described previously.
 
 #### Request a Named Variable
-<a href="images/docs/action-request-named-var.png" target="img"><img src="images/docs/action-request-named-var.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-request-named-var.png" target="img"><img src="images/docs/action-request-named-var.png" /></a>
 
 So this is very similar to the first action up above, but here, if you're using the WASM integration, you can request any of the "internal" variable types
 (as well as Sim Vars if you prefer this interface).  I'm going to say you're pretty much on your own here as far as what to do with it... :-)  Some of these
@@ -168,7 +176,7 @@ All the rest of the fields are as described previously.
 
 
 #### Request a Calculated Value
-<a href="images/docs/action-request-calculated-value.png" target="img"><img src="images/docs/action-request-calculated-value.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-request-calculated-value.png" target="img"><img src="images/docs/action-request-calculated-value.png" /></a>
 
 OK, last one. So here you really need to be familiar with the "RPN language" at least to some degree. The simplest code will retrieve a variable value,
 but in most cases that can already be achieved more efficiently by other means (all the actions above). But you can really get creative here and use the
@@ -215,7 +223,7 @@ easily save them all to a file... then simply load the file again whenever you w
 configurations automatically whenever the plugin starts.
 
 ### Save Variable Definitions To File
-<a href="images/docs/action-save-vars.png" target="img"><img src="images/docs/action-save-vars.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-save-vars.png" target="img"><img src="images/docs/action-save-vars.png" /></a>
 - You can choose to save either only the custom variables you have added, or all the variables/States (including the
   ones from the default _States.ini_ configuration). You may choose the latter option if you are not going to use the default file at all, but still want to
   keep some of those definitions.
@@ -224,7 +232,7 @@ configurations automatically whenever the plugin starts.
   _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 
 ### Load Variable Definitions From File
-<a href="images/docs/action-load-vars.png" target="img"><img src="images/docs/action-load-vars.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/action-load-vars.png" target="img"><img src="images/docs/action-load-vars.png" /></a>
 - You will need to type of paste in a file name here, or a full path to one. You could also use a dynamic variable value as part, or all, of the file name. The default file path is, again, the "user configuration" folder, which by default is in the current users's
   _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 - Once this action is activated, the file will be loaded and the variables/States in it will be registered. Same as in the _Editing_ section above,
@@ -232,7 +240,7 @@ configurations automatically whenever the plugin starts.
 
 
 ## Loading Custom Definitions at Startup
-<a href="images/docs/settings-config-files.png" target="img"><img src="images/docs/settings-config-files.png" style="width: auto: height 100%;" /></a>
+<a href="images/docs/settings-config-files.png" target="img"><img src="images/docs/settings-config-files.png" /></a>
 
 Once you have custom configuration file(s) saved, you can have it/them load automatically at startup of the plugin. This can be in addition to,
 or instead of, the default configuration file. The default configuration is specified by the keyword `Default`.
@@ -266,6 +274,58 @@ integrate it into some logic flow.
 Also keep in mind you could use the "Load Variables From File" action as part of some event logic flow to load variable requests as needed.
 There is also an Action provided to clear out existing requests/states, either just your custom ones or all of them
 (it is also one of the _Connect & Update_ Action options).
+
+
+## Using Custom Definitions with TP Pages - Export / Import
+
+Sometimes it is desirable to use specific variable requests for certain Touch Portal pages, for example when setting up a page (or set of pages)
+for a specific aircraft or add-on.  This is especially true when wanting to share pages with other users but your page relies on custom variable
+requests. Typically pages are shared by exporting them from Touch Portal (including any required assets like images or files),
+and the recipient then imports the page including all attached assets.
+
+### Exporting Pages
+
+To make it convenient for users of your page(s), the best solution is to include a custom states configuration (.ini) file with your page export.
+This file should contain _only_ the custom requests your page uses (assume users already have all the defaults that are included with the plugin).
+There are a couple options on how to distribute these files:
+1. Simply make the configuration file available separately and specify in the instructions that the user should place the .ini file into their
+plugin configuration folder (`AppData\Roaming\MSFSTouchPortalPlugin`). To use it, they could load it at plugin startup (in plugin settings) or with an action on the imported page (more on this later).
+2. Include it in the page's exported `.tpz` file. Touch Portal already has a feature to include required "text" files with exported pages, and we can
+make use of that. We can even somewhat automate the loading of this file when the page is imported and used (more on this later).
+    * The exported `.tpz` can include any extra files in a `/misc` subfolder (goes next to `icons` and `pages` folders). This is where we put our .ini file.
+    * You could just add this folder/file manually to the `.tpz` file after export (eg. use _7-Zip_ or rename the `.tpz` to `.zip`, add the folder, then rename it back).
+    * You could get TP to automatically export the file by referencing it in one of TP's "File I/O" actions which is then included on any button/event/flow
+    of the page being exported. The action doesn't have to do anything useful (eg. "Get line from file to value"), it just needs to reference the states config file.
+    The file itself could be in any directory, but will always be exported into the `misc` subfolder of the `.tpz` archive.
+
+When the page is imported the file ends up in the user's TP config folder, in the `misc` subfolder (next to `icons`, `pages`, etc folders).
+This location is a little awkward to access (since it depends on the current Windows user name), but the plugin adds a workaround for that.
+More info on this below in the _Importing/Using Pages_ section.
+
+BTW, it can also be helpful to edit the configuration file manually and give the states unique IDs (the first line of each request definition in the file)
+and/or names to help clarify to the user where the definitions are coming from (when they're editing their own buttons or modifying yours). Keep in mind
+the user may be importing other pages with their own custom requests and/or already have their own custom ones set up... plus all the defaults and it can quickly
+get overwhelming.
+
+### Importing & Using In Pages
+
+Essentially we just need the custom states to be loaded at some point before trying to use them. The basic methods are already described above --
+Either load the file(s) at plugin startup (using plugin's settings), or somehow via the provided plugin's "Load Variables From File" action.
+
+However we could employ some tricks to help automate this for a user who just imported a new page. There are likely a number of creative ways to
+accomplish this, but here is one that seems to work fairly well with minimal "code." It requires an "On Event" handler, either embedded in one of the page
+buttons, or distributed alongside the page (or set of pages) as a global TP Event.
+
+Here is a screenshot of an example event setup, with comments on each step (click to enlarge). This example is set up to handle export option #2 (above) where
+the states file is exported/imported alongside the page in the TP `misc` folder.
+
+<a href="images/docs/example-event-load-states-file.jpg" target="img"><img src="images/docs/example-event-load-states-file_640.jpg" /></a>
+
+Here is a complete example button which uses the above event handler and shows the current status of the file (loaded/not loaded). It also loads
+the file on demand when pressed.
+
+<img src="assets/buttons/MSFS_Example_LoadCustomStatesFile.png"/><br />
+Download: <a href="assets/buttons/MSFS_Example_LoadCustomStatesFile.tpb">MSFS_Example_LoadCustomStatesFile.tpb</a>
 
 
 ## Troubleshooting
