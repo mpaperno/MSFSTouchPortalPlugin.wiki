@@ -123,7 +123,7 @@ may have some differences but this covers the basics.
     - `SimFrame` simply means "as often as possible." This is usually around the visual frame rate of the sim, but can fluctuate quite a bit.
     - `Once` will return a value immediately but will not schedule automatic updates (there is also the _MSFS Plugin -> Update a Variable Value_ action for manual updates).
     - `Second` and `Millisecond` let you specify specific intervals at which to check. The actual timing is specified in the next field, _Update Interval_.
-- `Update Interval` - The number of _Update Period_s that should elapse between data updates. Default is 0, which means the data is transmitted every _Update Period_.
+- `Update Interval` - The number of _Update Periods_ that should elapse between data updates. Default is 0, which means the data is transmitted every _Update Period_.
   - For `Second` or `Millisecond` _Update Period_ types, here is where you specify the actual timing (how many s/ms to wait between update checks).
   - This is also a good way to limit the number of `SimFrame` updates if you don't actually need the data at 60Hz or whatever the sim is running at
     (keep in mind all this data exchange taxes your computer and _will_ affect the resources available to the actual simulation).

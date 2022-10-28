@@ -35,3 +35,29 @@ The other AP settings work the same, just use the corresponding state variable.
 Increments heading in 5° steps and wraps around to 0 after 355 (due to modulo operator):  
  &nbsp; &nbsp; `(${value:MSFSTouchPortalPlugin.AutoPilot.State.AutoPilotHeadingVar} + 5) % 360`
 
+
+## Simple BCD
+
+MSFS likes to use "BCD" (Binary Coded Decimal) format for radio frequencies, and in some cases the format is required to set some values
+(in other cases simpler decimal Hz notation can be used).
+
+Many explanations of BCD will delve into complicated math or bit shifting, but there is a much simpler way to turn a frequency, like 339.0 MHz,
+into a BCD value.
+
+The trick is that you can simply take the frequency in decimal notation and turn into a hexadecimal (base 16) value. Here is what 339.0 MHz looks
+like in BCD32 format but written out in base 16: `3390000`
+
+See what I mean? We basically just need to multiply the frequency by 10,000 to accommodate the decimal places and write it out as if it was a
+base 10 integer.
+
+Now, to send this value to the simulator via a plugin action (an event value or setting a Sim Var) we have to indicate that the value is in base 16
+(hex) notation.  This is done by prefixing the value with `0x` before sending, which is a typical notation style for hexadecimal values in the
+computer programming world. Continuing the above example, this turns into `0x03390000`. 
+The plugin will then convert this value to decimal automatically before sending it on to the simulator.
+
+As another example, `124.85` MHz would be `0x01248500` in BCD32 hexadecimal notation.
+
+For BCD16 we have to drop the first hundreds digit. So the value becomes `0x2485`
+
+BTW, the "16" and "32" in "BCDnn" represent the number of memory "bits" that can be stored in a value. When using hex notation, it is easy to see
+that each hex digit uses 4 bits of memory.

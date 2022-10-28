@@ -28,7 +28,10 @@ This is the one "everyone" is missing ;-)
 
 ### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
 - Downlead: <a href="assets/pages/MSFS_States_Editor_v2.tpz">MSFS_States_Editor_v2.tpz</a><br />
-<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_460px.jpg" /></a>
+<a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_460px.jpg" /></a><br/>
+**NOTE:** There have been a couple reports of this page crashing iOS devices. The fix/workaround is to delete the large
+"Log messages" button/display area in the lower right corner. This seems to be a Touch Portal issue, but since I do not have
+an iOS device, I cannot diagnose further.
 
 ---
 ## Graphics
