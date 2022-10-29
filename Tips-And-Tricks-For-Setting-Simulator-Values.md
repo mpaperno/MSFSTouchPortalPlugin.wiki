@@ -52,12 +52,14 @@ base 10 integer.
 
 Now, to send this value to the simulator via a plugin action (an event value or setting a Sim Var) we have to indicate that the value is in base 16
 (hex) notation.  This is done by prefixing the value with `0x` before sending, which is a typical notation style for hexadecimal values in the
-computer programming world. Continuing the above example, this turns into `0x03390000`. 
+computer programming world. Continuing the above example, this turns into `0x3390000`. 
 The plugin will then convert this value to decimal automatically before sending it on to the simulator.
 
-As another example, `124.85` MHz would be `0x01248500` in BCD32 hexadecimal notation.
+As another example, `124.85` MHz would be `0x1248500` in BCD32 hexadecimal notation.
 
 For BCD16 we have to drop the first hundreds digit. So the value becomes `0x2485`
 
-BTW, the "16" and "32" in "BCDnn" represent the number of memory "bits" that can be stored in a value. When using hex notation, it is easy to see
-that each hex digit uses 4 bits of memory.
+BTW, the "16" and "32" in "BCDnn" represent the number of memory "bits" that can be stored in a value (each bit storing a binary 0/1). Each hex digit uses an even 4 bits of memory (and two digits make a Byte), which is one reason programmers like base 16 notation. To the computer, in binary notation, `0x2485`, which is 16 bits, looks like `0010 0100 1000 0101`.
+
+The Windows Calculator has a "Programmer" mode where one can view different base notations of a value at the same time, among other geeky features.
+
