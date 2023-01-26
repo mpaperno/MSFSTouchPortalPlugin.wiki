@@ -11,6 +11,14 @@ to open the frequency editor keypad and let you enter a new standby frequency fo
 I'm describing them both here because they are related and together provide a "complete package," but ultimately these are separate entities,
 if you will, and neither is dependent on the other.
 
+#### Custom Variable Requests File
+- If you want to see current ADF, COM3, NAV3/4 frequencies or transponder code(s) at top of the keypad editor, and/or if you want the "radio stack"
+  display to fully work, some simulator variables need to be requested which are not included in the plugin by default. I have prepared a custom
+  state request .INI file which has all relevant variables and is commented as to which ones are used where. This is not technically required,
+  but some displayed values will be empty if the data is not available. The file can be loaded via any of the usual methods (at startup with Settings or the "Load Variable Definitions From File" action), or you can copy/paste whatever you need into an existing custom config file.<br />
+  (If you have no idea what I'm talking about, please read [[Using Custom States and Simulator Variables]].)
+- Download: <a href="assets/pages/CustomRadioStates.ini">CustomRadioStates.ini</a>
+
 ## Radio Frequency Entry Keypad
 
 ### Features
@@ -26,10 +34,12 @@ if you will, and neither is dependent on the other.
   - The event is sent once user finishes editing the frequency and presses "SEND" or "XFER" buttons (or "IDENT" for transponder).
   - In the case of XFER this takes care of the "frequency swap" event as well (or engaging IDENT for transponder).
 - Determines and shows the name and current frequency of whichever component is being edited. Eg. if "COM2 STBY" is selected, this will be shown above the keypad along with
-  the current value of that channel from the simulator. (Displaying COM3, NAV3-4, ADF, and XPNDR data requires custom SimVar requests, see setup notes below.)
+  the current value of that channel from the simulator. (Displaying COM3, NAV3-4, ADF, and XPNDR data requires custom SimVar requests as noted at the top of this page.)
 
 The frequency keypad can currently handle active and standby COM 1-3, NAV 1-4 and ADF 1/2 components, as well as codes for XPNDR 1/2.
 TACAN is not currently supported, though adding it should be just some copy/paste and changing the SimConnect event and SimVar names as needed.
+
+Video showing an earlier (unpublished) version in action:  https://youtu.be/2lwvp7Zzwvg
 
 ### Download and Install Options
 
@@ -60,7 +70,7 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
   This has all the features of the full keypad version from the previous page, w/out the white component/channel selection buttons. After importing this page you could then
   have button(s) on other pages which open the keypad with the desired component/channel already selected.
 
-- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a><br />
+- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a>
 
 <br clear="all">
 
@@ -74,6 +84,7 @@ If you want to re-import a page, or switch which version you import, you must fi
 - After re-import, you will need to go through the initial setup steps (below) for a popup version to work again.
 
 ### Setup and Using
+
 - If you imported the full version of the keypad, the keypad part of this page should work "out of the box" with no further setup. Meaning you can select a component/channel to edit
 using the white buttons, enter a value and hit SEND (or XFER/IDENT) and it should work as intended. There's even a "debug" window at the bottom to show you what the keypad is sending
 to the plugin (the Event name and value). You don't even need to be connected to the simulator, though of course it won't show you any current frequencies in that case (or they will be from the
@@ -83,7 +94,6 @@ last Sim session).
 you'll need a couple steps to get that wired up properly.
 
 #### Popup Setup
-
 
 1. First decide which will be your "popup page". Any page with the keypad stuff on it will work (or w/out the keypad, but that wouldn't be very useful now, would it?).
 
