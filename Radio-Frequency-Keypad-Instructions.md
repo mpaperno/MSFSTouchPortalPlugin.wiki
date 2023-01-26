@@ -41,8 +41,6 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
 
 #### "Keypad and Radio Stack"
 
-- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz">MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz</a><br />
-
 <a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Keypad_and_Radio_Stack_v2-30p.jpg" align="right"></a>
 
 - Includes the full version of the keypad (with buttons to select component/channel), as well as the "radio stack" elements on the same page.
@@ -50,17 +48,19 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
   page, delete the radio displays and extra buttons, and simply reduce the column/row count of the page as desired. Same for the radio stack, but you'll need to move
   the buttons over before being able to shrink the page down.
 
+- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz">MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz</a><br />
+
 <br clear="all">
 
 #### "Keypad Popup"
-
-- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a><br />
 
 <a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Frequency_Keypad_Popup_v2-30p.jpg" align="right"></a>
 
 - A simpler version of the keypad meant to be used as a temporary page to edit a selected frequency/code and then return to the original page it was used from.
   This has all the features of the full keypad version from the previous page, w/out the white component/channel selection buttons. After importing this page you could then
   have button(s) on other pages which open the keypad with the desired component/channel already selected.
+
+- Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a><br />
 
 <br clear="all">
 
@@ -124,9 +124,11 @@ That's it! To read some more details about what the different parts of the keypa
 
 ## Radio Stack Page
 
-- Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />
+<a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-30p.jpg" align="right"/></a>
 
 This part is a lot simpler! Just download and import it. If you don't want the keypad popup entry feature, then nothing else needs to be done.
+
+- Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />
 
 ### Using With Keypad Popup
 
@@ -136,6 +138,8 @@ This is actually also described above in "Popup Setup" section. More specificall
   and select the "Open Popup Page" Flow for each one. The link gets lost during the import process, making this step necessary.
 
 That's it!
+
+<br clear="all">
 
 
 ## Frequency Keypad Page Details
