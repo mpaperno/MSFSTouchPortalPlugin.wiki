@@ -22,9 +22,18 @@ This is the one "everyone" is missing ;-)
 - Download: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a><br />
 <a href="assets/pages/MSFS_Starter_Page_1-13x8.jpg"><img src="assets/pages/MSFS_Starter_Page_1-13x8_460px.jpg" /></a>
 
-### Radio Stack 1; 4 x 7 Layout (phone size)
-- Download: <a href="assets/pages/MSFS_Radio_Stack_1-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />
-<a href="assets/pages/MSFS_Radio_Stack_1-4x7.jpg"><img src="assets/pages/MSFS_Radio_Stack_1-4x7_240px.jpg" /></a>
+### Radio Stack v2; 4 x 7 Layout (phone size)
+Also see below for the optional but complimentary Frequency Keypad Popup page, or a version which includes both together.
+- Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_v2-4x7.tpz</a><br />
+<a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-50p.jpg" /></a>
+
+### Frequency Keypad v2
+This page comes in 2 versions, "Full" and "Popup." **DO NOT IMPORT BOTH**<br/>
+**IMPORTANT**: See the [README](assets/pages/keypad/README.md) for download, installation, and usage details.
+
+<a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Keypad_and_Radio_Stack_v2-460.jpg" /></a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="assets/pages/keypad/Frequency_Keypad_Popup_v2.jpg"><img src="assets/pages/keypad/Frequency_Keypad_Popup_v2-50p.jpg" /></a>
 
 ### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
 - Downlead: <a href="assets/pages/MSFS_States_Editor_v2.tpz">MSFS_States_Editor_v2.tpz</a><br />
