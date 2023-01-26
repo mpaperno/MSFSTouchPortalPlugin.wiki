@@ -29,7 +29,7 @@ Also see below for the optional but complimentary Frequency Keypad Popup page, o
 
 ### Frequency Keypad v2
 This page comes in 2 versions, "Full" and "Popup." **DO NOT IMPORT BOTH**<br/>
-**IMPORTANT**: See the [README](assets/pages/keypad/README.md) for download, installation, and usage details.
+**IMPORTANT**: See the [[Radio-Frequency-Keypad-Instructions]] for download, installation, and usage details.
 
 <a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Keypad_and_Radio_Stack_v2-460.jpg" /></a>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

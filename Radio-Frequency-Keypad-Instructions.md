@@ -43,7 +43,7 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
 
 - Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz">MSFS_Frequency_Keypad_and_Radio_Stack-v2.tpz</a><br />
 
-<a href="Keypad_and_Radio_Stack_v2.jpg"><img src="Keypad_and_Radio_Stack_v2-30p.jpg" align="right"></a>
+<a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Keypad_and_Radio_Stack_v2-30p.jpg" align="right"></a>
 
 - Includes the full version of the keypad (with buttons to select component/channel), as well as the "radio stack" elements on the same page.
   The idea here is you get all the parts in one place and can copy them to new pages as needed. To create a "popup" version of the keypad, just make a duplicate of the whole
@@ -56,7 +56,7 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
 
 - Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a><br />
 
-<a href="Keypad_and_Radio_Stack_v2.jpg"><img src="Frequency_Keypad_Popup_v2-30p.jpg" align="right"></a>
+<a href="assets/pages/keypad/Keypad_and_Radio_Stack_v2.jpg"><img src="assets/pages/keypad/Frequency_Keypad_Popup_v2-30p.jpg" align="right"></a>
 
 - A simpler version of the keypad meant to be used as a temporary page to edit a selected frequency/code and then return to the original page it was used from.
   This has all the features of the full keypad version from the previous page, w/out the white component/channel selection buttons. After importing this page you could then
@@ -89,7 +89,7 @@ you'll need a couple steps to get that wired up properly.
 
 ##### Edit the "Open Popup Page" Flow
 
-<a href="edit-open-popup-flow.png"><img src="edit-open-popup-flow-50p.png" align="right"></a>
+<a href="assets/pages/keypad/edit-open-popup-flow.png"><img src="assets/pages/keypad/edit-open-popup-flow-50p.png" align="right"></a>
 
 2. Go to the Flows tab, find the "MSFS - Frequency Keypad - Open Popup Page" Flow and edit it (double-click/r-click -> edit).
   You'll see something like the image at right (there are some comments at the top I cut out for this shot).
@@ -100,7 +100,7 @@ you'll need a couple steps to get that wired up properly.
 
 ##### Create/edit buttons to open the popup
 
-<a href="edit-radio-button-flow.png"><img src="edit-radio-button-flow-40p.png" align="right"></a>
+<a href="assets/pages/keypad/edit-radio-button-flow.png"><img src="assets/pages/keypad/edit-radio-button-flow-40p.png" align="right"></a>
 
 3. Now you can "hook up" buttons to actually open the keypad with desired component/channel selected. This is done by
    executing that Flow you just edited (which perhaps is not very surprising given its name). To tell the Flow which
