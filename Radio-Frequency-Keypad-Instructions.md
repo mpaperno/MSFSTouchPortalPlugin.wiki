@@ -136,6 +136,20 @@ That's it! To read some more details about what the different parts of the keypa
 
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-30p.jpg" align="right"/></a>
 
+### Features
+- Each radio's display is actually 3 buttons:
+  - Left side opens the frequency keypad to edit the current Standby frequency, or transponder code.
+  - Middle part swaps frequencies, or cycles Transponder mode.
+  - Right side toggles audio for that radio, or engages transponder IDENT.
+- Indicators on right side show audio status (white), transmit status (on COMs, yellow), and IDENT status (on XPNDR, yellow).
+- Shows tuned radio station ICAO codes and type/name.
+- Transponder shows current mode, reported radio altitude and flight call sign.
+- HSI (waypoint, bearing, distance, etc) data is displayed at the top. This part needs some work with formatting and such,
+  and/or maybe to be replaced with pure GPS data like on a PFD.
+
+
+### Installation
+
 This part is a lot simpler! Just download and import it. If you don't want the keypad popup entry feature, then nothing else needs to be done.
 
 - Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_1-4x7.tpz</a><br />

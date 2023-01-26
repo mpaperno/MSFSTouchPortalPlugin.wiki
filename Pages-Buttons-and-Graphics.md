@@ -26,7 +26,7 @@ This is the one "everyone" is missing ;-)
 Also see below for the optional but complimentary Frequency Keypad Popup page, or a version which includes both together.
 - Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_v2-4x7.tpz</a>
 - Requires custom variable requests for full functionality: <a href="assets/pages/CustomRadioStates.ini">CustomRadioStates.ini</a>
-- To use with keypad, see the [[Radio-Frequency-Keypad-Instructions]] for full details and setup.<br />
+- To use with keypad, and for a list of features, see the [[Radio-Frequency-Keypad-Instructions]] for full details and setup.<br />
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-50p.jpg" /></a>
 
 ### Frequency Keypad
