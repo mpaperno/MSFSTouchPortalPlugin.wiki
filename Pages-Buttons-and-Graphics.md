@@ -34,8 +34,11 @@ Also see below for the optional but complimentary Frequency Keypad Popup page, o
 - Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_v2-4x7.tpz</a>
 - Requires custom variable requests for full functionality: <a href="assets/pages/CustomRadioStates.ini">CustomRadioStates.ini</a>
 - To use with keypad, and for a list of features, see the [[Radio-Frequency-Keypad-Instructions]] for full details and setup.
-- Additional LCD graphics and the source Photoshop file (with individual elements on layers) are available [below](#lcd-images-and-psd-source)
-  in the Graphics section.<br />
+- Additional LCD graphics and the source Photoshop file (with individual elements on layers) are available
+  [below](#lcd-images-and-psd-source) in the Graphics section.
+- Copyright Maxim Paperno, all right reserved.
+  See [[Radio-Frequency-Keypad-Instructions#credits-and-copyright|Credits and Copyright]] for details.
+<br />
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-50p.jpg" /></a>
 
 ### Frequency Keypad
@@ -48,7 +51,7 @@ Video showing an earlier (unpublished) version in action:  https://youtu.be/2lwv
 <a href="assets/pages/keypad/Frequency_Keypad_Popup_v2.jpg"><img src="assets/pages/keypad/Frequency_Keypad_Popup_v2-50p.jpg" /></a>
 
 ### Page Template for Editing <a href="Using-Custom-States-and-Simulator-Variables">Custom States and Simulator Variables</a>
-- Downlead: <a href="assets/pages/MSFS_States_Editor_v2.tpz">MSFS_States_Editor_v2.tpz</a><br />
+- Download: <a href="assets/pages/MSFS_States_Editor_v2.tpz">MSFS_States_Editor_v2.tpz</a><br />
 <a href="assets/pages/MSFS_States_Editor.jpg"><img src="assets/pages/MSFS_States_Editor_460px.jpg" /></a><br/>
 **NOTE:** There have been a couple reports of this page crashing iOS devices. The fix/workaround is to delete the large
 "Log messages" button/display area in the lower right corner. This seems to be a Touch Portal issue, but since I do not have
@@ -58,18 +61,20 @@ an iOS device, I cannot diagnose further.
 ## Graphics
 
 ### Icon Pack - Toggle Switch Collection
-- Downlead: <a href="assets/images/Switches-Panel-Toggle.tpi">Switches-Panel-Toggle.tpi</a><br />
+This is a collection from various sources online. Some authors are known and some not. Known credits are listed in the included _info.txt_ file.
+- Download: <a href="assets/images/Switches-Panel-Toggle.tpi">Switches-Panel-Toggle.tpi</a><br />
 <a href="assets/images/toggles-folder.jpg"><img src="assets/images/toggles-folder-30p.jpg" /></a><br/>
 
 ### Icon Pack - Toggle Rocker Collection
-- Downlead: <a href="assets/images/Switches-Panel-Rocker.tpi">Switches-Panel-Rocker.tpi</a><br />
+This is a collection from various sources online. Some authors are known and some not. Known credits are listed in the included _info.txt_ file.
+- Download: <a href="assets/images/Switches-Panel-Rocker.tpi">Switches-Panel-Rocker.tpi</a><br />
 <a href="assets/images/rockers-folder.jpg"><img src="assets/images/rockers-folder-30p.jpg" /></a><br/>
 
 ### LCD Images (and PSD source)
 These are used in the Radio Stack pages, above. Includes PSD source file with all the elements separated, to create new variations if needed.
 There are sub-folders in the zip archive with various versions, including un-marked plain LCDs in different sizes and parts.<br/>
 Original LCD image by Arbi Barbarossa (from the Flight Sim icon pack).
-- Downlead: <a href="assets/images/LCD_Images.zip">LCD_Images.zip</a><br />
+- Download: <a href="assets/images/LCD_Images.zip">LCD_Images.zip</a><br />
 <a href="assets/images/LCD-folder.jpg"><img src="assets/images/LCD-folder-30p.jpg" /></a><br/>
 
 

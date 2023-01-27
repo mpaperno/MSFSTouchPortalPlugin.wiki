@@ -191,3 +191,18 @@ Above the LCD are two information-only buttons showing currently selected compon
 
 The display under the keypad is just for testing and shows what the keypad sends to the plugin once Send or XFER/IDENT is pressed.
 It can also be removed entirely, or placed somewhere else (all it does is display the `${value:msfs.keypad.debug}` global Value).
+
+
+## Credits and Copyright
+Copyright Maxim Paperno, all rights reserved.
+
+Permission is hereby granted to use the provided assets (pages, buttons, images, and the logic flows) in any way for personal use.<br/>
+You may re-distribute all or parts of the assets, **as long as the original copyright and credits are included.**<br/>
+Anyone not following this simple request immediately terminates their right to use any of the assets for any purpose.
+
+Numeric keypad icons, the original green "LCD" graphic, the "left arrow" and "MSFS connect/disconnect" button graphics
+used on these pages are originally by Arbi Barbarossa (keypad icons from the "Abbi Numpad" page and the others from the Flight Sim icon pack).
+
+The rest is all created by myself, Maxim Paperno.
+
+LCD graphics and the source Photoshop file (with individual elements on layers) available on the [[Pages Buttons and Graphics#lcd-images-and-psd-source|Graphics]] page.
