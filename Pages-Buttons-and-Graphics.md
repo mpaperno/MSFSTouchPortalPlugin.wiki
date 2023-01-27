@@ -1,9 +1,16 @@
 
 A collection of assets to get you started.
 
-All the `tp*` file types are for direct import into Touch Portal (pages, buttons).
+All the `tp*` file types are for direct import into Touch Portal (pages, buttons, icons).
 
-You may need to right-click (context menu) on the links and "Save As.." for the downloads to work properly. Also `.tpz` is often registered to open with Kindle.
+Also they are all standard ZIP archive formats. Changing the file extensions to `.zip` will allow you to open the archive
+directly in your file manager, if you wish (this can be especially useful for "icon packs"). Or for example rename a `.zip`
+archive of images to `.tpi` to create an importable "icon pack." (or you can also place folders/images directly into the TP Data folder).
+
+You may need to right-click (context menu) on the links and "Save As.." for the downloads to work properly. <br/>
+Also `.tpz` extension is often registered to open with Kindle, don't try to run (dbl-click) them directly.
+
+If you use Discord, check out the Touch Portal server's [#msfs2020/The Sharing Thread](https://discord.com/channels/548426182698467339/1043528081723367444) for other assets and usage tips.
 
 **Please Help Expand This Collection!**  We need more examples and useful pages.
 
@@ -26,7 +33,9 @@ This is the one "everyone" is missing ;-)
 Also see below for the optional but complimentary Frequency Keypad Popup page, or a version which includes both together.
 - Download: <a href="assets/pages/MSFS_Radio_Stack_v2-4x7.tpz">MSFS_Radio_Stack_v2-4x7.tpz</a>
 - Requires custom variable requests for full functionality: <a href="assets/pages/CustomRadioStates.ini">CustomRadioStates.ini</a>
-- To use with keypad, and for a list of features, see the [[Radio-Frequency-Keypad-Instructions]] for full details and setup.<br />
+- To use with keypad, and for a list of features, see the [[Radio-Frequency-Keypad-Instructions]] for full details and setup.
+- Additional LCD graphics and the source Photoshop file (with individual elements on layers) are available [below](#lcd-images-and-psd-source)
+  in the Graphics section.<br />
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-50p.jpg" /></a>
 
 ### Frequency Keypad
@@ -48,9 +57,25 @@ an iOS device, I cannot diagnose further.
 ---
 ## Graphics
 
+### Icon Pack - Toggle Switch Collection
+- Downlead: <a href="assets/images/Switches-Panel-Toggle.tpi">Switches-Panel-Toggle.tpi</a><br />
+<a href="assets/images/toggles-folder.jpg"><img src="assets/images/toggles-folder-30p.jpg" /></a><br/>
+
+### Icon Pack - Toggle Rocker Collection
+- Downlead: <a href="assets/images/Switches-Panel-Rocker.tpi">Switches-Panel-Rocker.tpi</a><br />
+<a href="assets/images/rockers-folder.jpg"><img src="assets/images/rockers-folder-30p.jpg" /></a><br/>
+
+### LCD Images (and PSD source)
+These are used in the Radio Stack pages, above. Includes PSD source file with all the elements separated, to create new variations if needed.
+There are sub-folders in the zip archive with various versions, including un-marked plain LCDs in different sizes and parts.<br/>
+Original LCD image by Arbi Barbarossa (from the Flight Sim icon pack).
+- Downlead: <a href="assets/images/LCD_Images.zip">LCD_Images.zip</a><br />
+<a href="assets/images/LCD-folder.jpg"><img src="assets/images/LCD-folder-30p.jpg" /></a><br/>
+
+
 ### Replacement for HiDTH's _FltSim-msfs2020-Control_ page backgrounds.
 
-These are known to cause issues, especially on iDevices, and especially the landscape one.<br/>
+These are known to cause issues, especially on iOS, and especially the landscape one.<br/>
 The pages being referred-to are from: https://github.com/HiDTH/FltSim-msfs2020-Control
 
 <table>

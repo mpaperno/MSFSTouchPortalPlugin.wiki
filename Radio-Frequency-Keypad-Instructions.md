@@ -146,6 +146,8 @@ That's it! To read some more details about what the different parts of the keypa
 - Transponder shows current mode, reported radio altitude and flight call sign.
 - HSI (waypoint, bearing, distance, etc) data is displayed at the top. This part needs some work with formatting and such,
   and/or maybe to be replaced with pure GPS data like on a PFD.
+- Additional LCD graphics and the source Photoshop file (with individual elements on layers) to create your own variations are available on the
+  [[Pages Buttons and Graphics#lcd-images-and-psd-source|Graphics]] page.
 
 
 ### Installation
