@@ -147,7 +147,7 @@ That's it! To read some more details about what the different parts of the keypa
 - HSI (waypoint, bearing, distance, etc) data is displayed at the top. This part needs some work with formatting and such,
   and/or maybe to be replaced with pure GPS data like on a PFD.
 - Additional LCD graphics and the source Photoshop file (with individual elements on layers) to create your own variations are available on the
-  [[Pages Buttons and Graphics#lcd-images-and-psd-source|Graphics]] page.
+  [[Graphics|Pages Buttons and Graphics#lcd-images-and-psd-source]] page.
 
 
 ### Installation
@@ -205,4 +205,4 @@ used on these pages are originally by Arbi Barbarossa (keypad icons from the "Ab
 
 The rest is all created by myself, Maxim Paperno.
 
-LCD graphics and the source Photoshop file (with individual elements on layers) available on the [[Pages Buttons and Graphics#lcd-images-and-psd-source|Graphics]] page.
+LCD graphics and the source Photoshop file (with individual elements on layers) available on the [[Graphics|Pages Buttons and Graphics#lcd-images-and-psd-source]] page.

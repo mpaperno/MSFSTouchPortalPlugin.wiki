@@ -37,7 +37,7 @@ Also see below for the optional but complimentary Frequency Keypad Popup page, o
 - Additional LCD graphics and the source Photoshop file (with individual elements on layers) are available
   [below](#lcd-images-and-psd-source) in the Graphics section.
 - Copyright Maxim Paperno, all right reserved.
-  See [[Radio-Frequency-Keypad-Instructions#credits-and-copyright|Credits and Copyright]] for details.
+  See [[Credits and Copyright|Radio-Frequency-Keypad-Instructions#credits-and-copyright]] for details.
 <br />
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-50p.jpg" /></a>
 
