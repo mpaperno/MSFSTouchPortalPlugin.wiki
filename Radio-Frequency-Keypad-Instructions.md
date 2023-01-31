@@ -10,6 +10,32 @@ to open the frequency editor keypad and let you enter a new standby frequency fo
 
 I'm describing them both here because they are related and together provide a "complete package," but ultimately these are separate entities,
 if you will, and neither is dependent on the other.
+pand This Collection!**  We need more examples and useful pages.
+
+<details open>
+<summary>Table of Contents</summary>
+
+<!--TOC-->
+- [Radio Frequency Entry Keypad and Radio Stack pages for MSFS Touch Portal Plugin](#radio-frequency-entry-keypad-and-radio-stack-pages-for-msfs-touch-portal-plugin)
+      - [Custom Variable Requests File](#custom-variable-requests-file)
+  - [Radio Frequency Entry Keypad](#radio-frequency-entry-keypad)
+    - [Features](#features)
+    - [Download and Install Options](#download-and-install-options)
+      - ["Keypad and Radio Stack"](#keypad-and-radio-stack)
+      - ["Keypad Popup"](#keypad-popup)
+      - [Note](#note)
+    - [Setup and Using](#setup-and-using)
+      - [Popup Setup](#popup-setup)
+        - [Edit the "Open Popup Page" Flow](#edit-the-open-popup-page-flow)
+        - [Create/edit buttons to open the popup](#createedit-buttons-to-open-the-popup)
+  - [Radio Stack Page](#radio-stack-page)
+    - [Features](#features-1)
+    - [Installation](#installation)
+    - [Using With Keypad Popup](#using-with-keypad-popup)
+  - [Frequency Keypad Page Details](#frequency-keypad-page-details)
+  - [Credits and Copyright](#credits-and-copyright)
+<!--/TOC-->
+</details>
 
 #### Custom Variable Requests File
 - If you want to see current ADF, COM3, NAV3/4 frequencies or transponder code(s) at top of the keypad editor, and/or if you want the "radio stack"
