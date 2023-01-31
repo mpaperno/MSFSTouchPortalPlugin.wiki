@@ -15,26 +15,25 @@ pand This Collection!**  We need more examples and useful pages.
 <details open>
 <summary>Table of Contents</summary>
 
-<!--TOC-->
-- [Radio Frequency Entry Keypad and Radio Stack pages for MSFS Touch Portal Plugin](#radio-frequency-entry-keypad-and-radio-stack-pages-for-msfs-touch-portal-plugin)
-      - [Custom Variable Requests File](#custom-variable-requests-file)
-  - [Radio Frequency Entry Keypad](#radio-frequency-entry-keypad)
-    - [Features](#features)
-    - [Download and Install Options](#download-and-install-options)
-      - ["Keypad and Radio Stack"](#keypad-and-radio-stack)
-      - ["Keypad Popup"](#keypad-popup)
-      - [Note](#note)
-    - [Setup and Using](#setup-and-using)
-      - [Popup Setup](#popup-setup)
-        - [Edit the "Open Popup Page" Flow](#edit-the-open-popup-page-flow)
-        - [Create/edit buttons to open the popup](#createedit-buttons-to-open-the-popup)
-  - [Radio Stack Page](#radio-stack-page)
-    - [Features](#features-1)
-    - [Installation](#installation)
-    - [Using With Keypad Popup](#using-with-keypad-popup)
-  - [Frequency Keypad Page Details](#frequency-keypad-page-details)
-  - [Credits and Copyright](#credits-and-copyright)
-<!--/TOC-->
+<!-- no toc -->
+- [Custom Variable Requests File](#custom-variable-requests-file)
+- [Radio Frequency Entry Keypad](#radio-frequency-entry-keypad)
+  - [Features](#features)
+  - [Download and Install Options](#download-and-install-options)
+    - ["Keypad and Radio Stack"](#keypad-and-radio-stack)
+    - ["Keypad Popup"](#keypad-popup)
+    - [Note](#note)
+  - [Setup and Using](#setup-and-using)
+    - [Popup Setup](#popup-setup)
+      - [Edit the "Open Popup Page" Flow](#edit-the-open-popup-page-flow)
+      - [Create/edit buttons to open the popup](#createedit-buttons-to-open-the-popup)
+- [Radio Stack Page](#radio-stack-page)
+  - [Features](#features-1)
+  - [Installation](#installation)
+  - [Using With Keypad Popup](#using-with-keypad-popup)
+- [Frequency Keypad Page Details](#frequency-keypad-page-details)
+- [Credits and Copyright](#credits-and-copyright)
+
 </details>
 
 #### Custom Variable Requests File
@@ -45,6 +44,7 @@ pand This Collection!**  We need more examples and useful pages.
   (If you have no idea what I'm talking about, please read [[Using Custom States and Simulator Variables]].)
 - Download: <a href="assets/pages/CustomRadioStates.ini">CustomRadioStates.ini</a>
 
+---
 ## Radio Frequency Entry Keypad
 
 ### Features
@@ -99,6 +99,7 @@ I've provided the keypad page in 2 versions. **ONLY IMPORT ONE OF THEM!**
 - Download: <a href="assets/pages/keypad/MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz">MSFS_Frequency_Keypad_-_Popup_4x6-v2.tpz</a>
 
 <br clear="all">
+<br/>
 
 Once you decide which version of the keypad you want to import, just go ahead and do that in TP, and **make sure the Value and Flows option is selected** during import.
 
@@ -158,6 +159,7 @@ you'll need a couple steps to get that wired up properly.
 
 That's it! To read some more details about what the different parts of the keypad do, scroll down to last section.
 
+---
 ## Radio Stack Page
 
 <a href="assets/pages/Radio_Stack_v2_4x7.jpg"><img src="assets/pages/Radio_Stack_v2_4x7-30p.jpg" align="right"/></a>
@@ -193,7 +195,7 @@ That's it!
 
 <br clear="all">
 
-
+---
 ## Frequency Keypad Page Details
 
 (This is also described in notes in the downloadable page version, not shown in the screenshots.)
