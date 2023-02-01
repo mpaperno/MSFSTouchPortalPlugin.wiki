@@ -38,13 +38,13 @@ or Sim Vars, but with the addition of WASM module integration, many other
 are available also (such as the ubiquitous "Local" variables), as well as values calculated using the simulator engine.
 
 **To get _any_ of these values into Touch Portal for using in our pages, they must first be "requested" from the Simulator.** What this means
-in practical terms is that we have to tell "the system" what variables/data we're interested in seeing. Then, whenever the data we want to see
+in practical terms is that we have to tell "the system" which variables/data we're interested in seeing. Then, whenever the data we want to see
 changes in the simulator (for example, the airplane's indicated air speed, or a radio frequency, etc.), that new information is _sent_ (or "pushed") to
 this plugin (and then to Touch Portal).
 
-This is actually fairly efficient because overall we may be interested in many data points, but only some of those will change often. For example the gear
-position is certainly important, but it will typically only change a couple times during a whole flight. On the other hand something like speeds or positions
-could change quite rapidly and throughout the whole simulator session. The simulator system knows what values have actually changed when, and can send
+This is actually fairly efficient because overall we may be interested in many data points, but only some of those will change often. For example the landing gear
+position is certainly important, but it will typically only change a couple times during a whole flight. On the other hand something like airplane speed
+could change quite often and throughout the whole simulator session. The simulator system knows what values have actually changed when, and can send
 us updates only when that happens.
 
 When we "request" a variable value from the simulator using this plugin, the resulting value is delivered to Touch Portal as a "State."
@@ -52,15 +52,16 @@ This is actually **the only way** to get data _to_ Touch Portal at all -- it has
 of this variable right now" in TP. So again we must use the "push" concept of data delivery, and the plugin will send State value updates whenever the simulator
 system tells it they have changed.
 
-In Touch Portal, the States can then be displayed somewhere or used as input to some function. If you have used TP before, you are probably familiar with States.
+In Touch Portal, the States can then be displayed somewhere, or used as an event trigger, or as input to some function.
+If you have used TP before, you are probably familiar with States.
 The plugin comes with a few States used for "housekeeping" purposes (for example status of simulator connection), but most of them are created automatically
 based on Simulator variables that have been requested, and are sorted into the various categories like AutoPilot, Radio & Navigation, etc.
 
 Certainly it is not reasonable (nor actually possible) for this plugin to include every variable "out of the box" as a State. There are almost 3000 Sim Vars
-alone, never mind the others. Each variable/data point can also be formatted in various ways or require different amounts of precision (for example most
-users probably don't need to know altitude to a thousandth's of a foot, but maybe someone does).
-Further, every point of data requested creates work and generates network traffic on/between all 4 "involved parties" (the simulator, this plugin,
-Touch Portal desktop app, and the TP device(s)).
+alone, never mind the other variable types, many of which will be aircraft model-specific.
+Each variable/data point can also be formatted in various ways or require different amounts of precision (for example most users probably don't need to know
+altitude to a thousandth's of a foot, but maybe someone does). Further, every point of data requested creates work and generates network traffic on/between
+all 4 "involved parties" (the simulator, this plugin, Touch Portal desktop app, and the TP device(s)).
 
 **So, the point of this exercise is to customize which data points, variables/States, you may actually need, and how to go about getting them consistently with the
 least amount of repetition and work.**
@@ -424,6 +425,20 @@ As mentioned, all the parameters and their possible values are documented at the
 <a href="https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/MSFSTouchPortalPlugin/Configuration/States.ini" target="ref">included States.ini file</a>
 which of course also has a bunch of examples as well.
 
+Here's the example I've been using so far of the `ADF RADIAL:1` variable request shown in "Request a Simulator Variable" example action, above,
+but in "configuration file INI format":
+
+```ini
+[AdfRadial1]
+CategoryId = Communication
+Name = "ADF RADIAL 1"
+VariableType = A
+SimVarName = "ADF RADIAL:1"
+Unit = "degrees"
+DefaultValue = "0"
+StringFormat = "F1"
+DeltaEpsilon = 0.09
+```
 
 ## Future Direction
 I think the most flexible solution would be to have a separate desktop application for selecting/configuring/saving variable requests to custom state configuration
