@@ -3,15 +3,15 @@
 <summary>Table of Contents</summary>
 
 <!--TOC-->
-- [Background](#background)
+- [Background - or "Why?"](#background---or-why)
 - [State Configuration Files](#state-configuration-files)
 - [Creating New States](#creating-new-states)
   - [WHEN To Create States](#when-to-create-states)
   - [WHERE To Create States](#where-to-create-states)
   - [Action Details](#action-details)
-  - [Variations](#variations)
-    - [Request a Variable From List](#request-a-variable-from-list)
     - [Request a Named Variable](#request-a-named-variable)
+    - [Request a Selected Simulator Variable](#request-a-selected-simulator-variable)
+    - [Request an Airplane Local Variable](#request-an-airplane-local-variable)
     - [Request a Calculated Value](#request-a-calculated-value)
 - [Adding the State/Variable](#adding-the-statevariable)
 - [Editing and Removing States](#editing-and-removing-states)
@@ -29,23 +29,41 @@
 <!--/TOC-->
 </details>
 
-## Background
+## Background - or "Why?"
 
 MSFS has thousands of points of data (variables) which can be accessed via various means. Most common are the
-"<a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variables.htm" target="ref">Simulation Variables</a>" or Sim Vars, but with the
-addition of WASM module integration, many other <a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm#Types" target="ref">variable types</a>
-are available also, as well as values calculated using the simulator engine.
+"<a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variables.htm" target="ref">Simulation Variables</a>"
+or Sim Vars, but with the addition of WASM module integration, many other
+<a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm#Types" target="ref">variable types</a>
+are available also (such as the ubiquitous "Local" variables), as well as values calculated using the simulator engine.
 
-When we "request" a variable value from the simulator using this plugin, the resulting value is delivered to Touch Portal as a "State" which can then be
-displayed somewhere or used as input to some function. If you have used TP before, you are probably familiar with States.
-In Touch Portal, States can be defined statically in the entry.tp file of a plugin, and/or be created dynamically by the plugin at run time.
+**To get _any_ of these values into Touch Portal for using in our pages, they must first be "requested" from the Simulator.** What this means
+in practical terms is that we have to tell "the system" what variables/data we're interested in seeing. Then, whenever the data we want to see
+changes in the simulator (for example, the airplane's indicated air speed, or a radio frequency, etc.), that new information is _sent_ (or "pushed") to
+this plugin (and then to Touch Portal).
+
+This is actually fairly efficient because overall we may be interested in many data points, but only some of those will change often. For example the gear
+position is certainly important, but it will typically only change a couple times during a whole flight. On the other hand something like speeds or positions
+could change quite rapidly and throughout the whole simulator session. The simulator system knows what values have actually changed when, and can send
+us updates only when that happens.
+
+When we "request" a variable value from the simulator using this plugin, the resulting value is delivered to Touch Portal as a "State."
+This is actually **the only way** to get data _to_ Touch Portal at all -- it has to "arrive" as a State value. There is no concept like "go check the value
+of this variable right now" in TP. So again we must use the "push" concept of data delivery, and the plugin will send State value updates whenever the simulator
+system tells it they have changed.
+
+In Touch Portal, the States can then be displayed somewhere or used as input to some function. If you have used TP before, you are probably familiar with States.
+The plugin comes with a few States used for "housekeeping" purposes (for example status of simulator connection), but most of them are created automatically
+based on Simulator variables that have been requested, and are sorted into the various categories like AutoPilot, Radio & Navigation, etc.
 
 Certainly it is not reasonable (nor actually possible) for this plugin to include every variable "out of the box" as a State. There are almost 3000 Sim Vars
-alone, never mind the others. Further, every point of data requested creates work and generates network traffic on/between all 4 "involved parties"
-(the simulator, this plugin, Touch Portal, and the TP client device).
+alone, never mind the others. Each variable/data point can also be formatted in various ways or require different amounts of precision (for example most
+users probably don't need to know altitude to a thousandth's of a foot, but maybe someone does).
+Further, every point of data requested creates work and generates network traffic on/between all 4 "involved parties" (the simulator, this plugin,
+Touch Portal desktop app, and the TP device(s)).
 
-So, the point of this exercise is to customize which data points, variables/States, you may actually need, and how to go about getting them consistently with the
-least amount of repetition and work.
+**So, the point of this exercise is to customize which data points, variables/States, you may actually need, and how to go about getting them consistently with the
+least amount of repetition and work.**
 
 ## State Configuration Files
 
@@ -68,10 +86,11 @@ is updated.
 
 ## Creating New States
 
-The plugin provides a number of Actions (in the _MSFS - Plugin_ category) for creating/editing/deleting/saving/loading custom variable requests. Now it should be said
-up-front that the user interface available within Touch Portal for Actions is... let's say limited.  I've done the best I could with what is available,
-but it certainly doesn't compare to what I would expect from a user-friendly editor UI. Especially since to actually activate anything you need to use the connected
-device to push a button. That said, it _is_ possible to do all the editing from within TP.
+The plugin provides a number of Actions (in the _MSFS - Custom States & Variables_ category) for creating/editing/deleting/saving/loading custom variable requests.
+Now it should be said up-front that the user interface available within Touch Portal for Actions is... let's say limited.
+I've done the best I could with what is available, but it certainly doesn't compare to what I would expect from a user-friendly editor UI/UX.
+Especially since to actually activate anything you need to use the connected device to push a button.
+That said, it _is_ possible to do all the editing from within TP.
 
 ### WHEN To Create States
 
@@ -80,10 +99,14 @@ for the duration of the plugin's run time.**  That is, until the plugin exits fo
 activated once (per run time).  Or if you want to edit a variable/State you already requested.  Otherwise, it is _very inefficient_ to submit "new" requests
 all the time (eg. as part of some other button's action), and there is no reason to do so.
 
+Generally one would want to create and edit/adjust some custom requests in a "setup session" when creating a new TP page or button, for example,
+and then once the request(s) is/are finalized they can be saved to a configuration file (as mentioned above and discussed in more detail below) and simply
+re-loaded next time you need them (or automatically at plugin start).
+
 ### WHERE To Create States
 
 This is a source of confusion for some. **All the actions described below should go on some temporary (or dedicated) button, or set of buttons, which are only going to be used for this
-particular purpose.**  Think of it as a separate interface (and set of actions/buttons) just for setting up your variables/states.
+particular purpose.**  Think of it as a separate interface (and set of actions/buttons) _just_ for setting up your variables/states.
 
 In fact to help clear this up some more, I've created and published a special TP page template just for this purpose. It is a template, meaning you need to edit the buttons/actions
 to actually get what you want.<br />
@@ -92,41 +115,67 @@ You can find it over on the [Assets page](Pages-Buttons-and-Graphics).<br />
 
 ### Action Details
 
-Here is a screenshot of one of the Actions available for adding a Simulator Variable by name, and descriptions of the fields. The other similar actions
-may have some differences but this covers the basics.
+There are 4 total Actions for specifying variable requests. The differences are based on _what kind_ of variable or data is being requested,
+and how that information is entered (or selected) by the user. They are also similar in other respects because all data requests have common properties
+like formatting and sorting options.
 
-<a href="images/docs/action-request-simvar-name.png" target="img"><img src="images/docs/action-request-simvar-name.png" /></a>
+I will describe one of the actions in detail and then only document the differences for the other action types. Note that each field described here
+ultimately corresponds to an entry the the state configuration .INI files, so this information is also relevant if/when editing the files directly.
 
-- `Variable Name` - The most obvious field is the actual variable name. In the case of Sim Vars, it would be one of the ones listed in the MSFS
-  documentation (link at top).
-  Note that the Sim Var names never have underscores (`_`) even though some are shown that way in the documentation index (eg. `ADF_ACTIVE_FREQUENCY`).
-- `Index` - This field is specific to Simulation Variables, some of which are accessed by an index number. In the shown example, there are two possible ADF
-  active frequencies (maybe more?), and each can be accessed separately by specifying its index number (they start at `1`). Most variables do not use this field.
-- `Category` - This is the plugin category into which to sort the resulting State. It's just a convenience to break up the long lists into something more manageable.
-- `Units` - Expected <a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variable_Units.htm" target="ref">Simulation Variable Unit</a>
-  type for this variable. Some types of variable do not require a unit type, but all Sim Vars do.
+All these actions appear in the _MSFS - Custom States & Variables_ category.
+
+#### Request a Named Variable
+<a href="images/docs/action-request-named-var.png" target="img"><img src="images/docs/action-request-named-var.png?v1.3" /></a>
+
+- `Variable Type` - As mentioned in the introduction, MSFS uses many variable types. The most commonly used are the "SimVar" ("A") types.
+  These are also the only type supported by the native _SimConnect_ API.
+  **Using any other variable type requires `WASimModule` WASM extension installed on the sim.**<br/>
+  Describing each type of variable and how to use them specifically is beyond the scope of these instructions (refer to MSFS SDK docs, HubHop, forums,
+  ask for help, etc). The most commonly used types are "A" and "L".<br/>
+
+- `Variable Name` - All variables have a name and it must be known before the variable can be requested.<br/>
+  In the case of Sim Vars, it would be one of the ones listed in the MSFS SDK documentation (link at top).
+  (Note that the Sim Var names never have underscores (`_`) even though some are shown that way in the documentation index
+  (eg. index shows `ADF_ACTIVE_FREQUENCY`).)<br/>
+  Technically _all_ variable types have a unique Name within that type group (eg. there cannot be two "L" type variables named "AGL"
+  but there can be an "L" type "AGL" and a "T" type "AGL" at the same time).<br/>
+  However, SimVar ("A") types may also have multiple instances of the same
+  variable name which are identified by a numeric "index" value (as per MSFS SDK docs). In these cases the index number is appended
+  after the variable name, separated by a colon (`:`) character as shown in the example. (Which then actually makes the variable name unique.)<br>
+  For example the image above shows requesting the ADF frequency of the _2nd_ radio, as indicated by the ":2" after the variable name. To get the first radio,
+  put ":1" after the name instead.
+
+- `Unit` - Expected <a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variable_Units.htm" target="ref">Simulation Variable Unit</a>
+  type for this variable. **Only "SimVar", "GPS" and "Env\[ironment]" type variables require and use a Unit specifier.**<br/>
   Typically you would select the type shown in the "Units" column of the SimConnect variables reference, but in many cases you may also select a
   compatible type of unit and it will be converted automatically. For example an altitude could be displayed in feet or meters, or a frequency could
   be in MHz/KHz/Hz or one of the BCD-encoded formats.
+
+- `Plugin Category` - This is the plugin category into which to sort the resulting State. It's just a convenience to break up the long lists into something
+  more manageable.
+
 - `Format` - The formatting you would like for this value. If you leave this blank, no formatting will be applied -- the value will be shown as-is from
-  the simulator (this is good for strings, for example). For most numeric values it is usually useful to at least limit the number of decimal places
-  that will be shown. The most basic formatting instruction is `Fn` where `n` is the number of decimal places to show. In the example above we have
-  specified 3 decimal places. But the formatting capabilities are fairly extensive, and use the conventions described in the .NET Microsoft documentation.
+  the simulator (this is good for strings, for example, or whole number/boolean/Enum types). For most "real" (floating point) numeric values it is usually
+  useful to at least limit the number of decimal places that will be shown. The most basic formatting instruction is `Fn` where `n` is the number of
+  decimal places to show. However in the example above I have specified a fixed format for the frequency so it always shows 3 whole digits and 3 decimal places.<br/>
+  The formatting capabilities are fairly extensive, and use the conventions described in the .NET Microsoft documentation.
   - Formatting specification references:
     - https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings
     - https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings
-- `Default Value` - Default value when no data has been received from Simulator.
-- `Settable` - This field is specific to Simulation Variables, some of which can be _set_ by the user as well as read. These are marked with a "check" in
-  the "Settable" column of the reference documentation. Setting this to `On` simply makes the variable available in the
-  _MSFS Plugin -> Set Variable Value From List_ Action.
+
+- `Default Value` - Default value when no data has been received from Simulator. The corresponding Touch Portal State will be created with this value
+  as default.
+
 - `Update Period` - Determines how often the Simulator value is checked/updated.
     - `SimFrame` simply means "as often as possible." This is usually around the visual frame rate of the sim, but can fluctuate quite a bit.
     - `Once` will return a value immediately but will not schedule automatic updates (there is also the _MSFS Plugin -> Update a Variable Value_ action for manual updates).
     - `Second` and `Millisecond` let you specify specific intervals at which to check. The actual timing is specified in the next field, _Update Interval_.
+
 - `Update Interval` - The number of _Update Periods_ that should elapse between data updates. Default is 0, which means the data is transmitted every _Update Period_.
   - For `Second` or `Millisecond` _Update Period_ types, here is where you specify the actual timing (how many s/ms to wait between update checks).
   - This is also a good way to limit the number of `SimFrame` updates if you don't actually need the data at 60Hz or whatever the sim is running at
     (keep in mind all this data exchange taxes your computer and _will_ affect the resources available to the actual simulation).
+
 - `Delta Epsilon` - Only report value change if it is greater than the value of this parameter.
   - This eliminates insignificant fluctuations in value from being reported, and in many cases prevents a lot of unnecessary data updates.
     For example something like airspeed is constantly changing in insignificant amounts (even before engines are started)...
@@ -134,49 +183,45 @@ may have some differences but this covers the basics.
     plugin and then to the TP client. This is especially useful when the values are being used in calculations or to trigger TP events, since again it can prevent
     a lot of unnecessary processing.
 
-### Variations
-#### Request a Variable From List
-<a href="images/docs/action-request-simvar-known.png" target="img"><img src="images/docs/action-request-simvar-known.png" /></a>
+#### Request a Selected Simulator Variable
+<a href="images/docs/action-request-simvar.png" target="img"><img src="images/docs/action-request-simvar.png" /></a>
 
-This is basically like the above action, the difference being that the user is presented with a list of "known" variables to choose from. These are either
-Simulator Variables, discussed before, or, if you're using the _WASimModule_ integration, one of the "Local" variables currently loaded in the simulator engine
-(Local "L" variables are one of the other "variable types" mentioned at the beginning of this document, see that link for details).
+This is like the above action but specifically for "Sim Var" type variables, which can be selected from a list.
 
-- The available Sim Vars are loaded at plugin startup from another .INI file in the plugin's _Configuration_ folder, named _SimVariables.ini_.
-- The list of Local variables is loaded dynamically via the WASM module integration whenever the current aircraft changes, or on demand via the
-  _MSFS Plugin -> Connect & Update -> Update Local Var. List_ Action.
+**Note:** This listing of Simulator Variables is imported from the MSFS SimConnect SDK online documentation using a custom utility. The data may contain errors or omissions.
 
-- `Category or Local Aircraft` - The categories roughly follow the ones in the MSSS Simulation Variables reference docs.<br />
-  **Note** You may need to toggle the category/type selector between options in order for the listing of variables to properly update.
-- `Request Variable` - This should update to show the category contents or local vars list.
-    - Variables already being requested are marked with an asterisk (`*`). "Adding" them again will first remove the previous request and then add the new one.
-    - Sim Vars marked with `:N` suffix require an `Index` value (though using `0` typically defaults to `1`).
-- `Units` - This is the same as above, but note that the default unit for the selected variable is placed at the top of the list.
-  (We cannot get it to be selected by default though :-/ )
+- `System` - The categories follow the ones in the MSFS Simulation Variables reference docs.
+    Note You may need to toggle the category/type selector between options in order for the listing of variables to properly update.
 
-All the rest of the fields are as described previously.
+- `Variable` - This should update to show the variables available for the selected System.
+    Variables already being requested are marked with an asterisk (*). "Adding" them again will first remove the previous request and then add the new one.
+    Sim Vars marked with ":N" suffix in the name require an Index value.
 
-#### Request a Named Variable
-<a href="images/docs/action-request-named-var.png" target="img"><img src="images/docs/action-request-named-var.png" /></a>
+- `Index` - If the selected Variable requires an index number (they have ":N" after the name), specify it here.
 
-So this is very similar to the first action up above, but here, if you're using the WASM integration, you can request any of the "internal" variable types
-(as well as Sim Vars if you prefer this interface).  I'm going to say you're pretty much on your own here as far as what to do with it... :-)  Some of these
-variable types may or may not yield anything... you either already know how to get what you want, or you needs to experiment. Refer to the MSFS docs for reference.
-But a few notes...
-
-- Currently you cannot get string type results this way, only numeric values. This may change in the future. For now to get string results from other types
-  besides Sim Vars one needs to use the _Calculated Value_ action (described next).
-- As mentioned in the tiny white text on the action, to specify Sim Var index number, append it to the variable name after a colon (`:`).
-- A list of `Token` variables can be
-  <a href="https://docs.flightsimulator.com/html/Programming_Tools/WASM/Gauge_API/Token_Vars/Token_Variables.htm" target="ref">found here.</a>
-  In many (most?) cases these seem to be same or similar to what you can get with Sim Vars, but there are also some differences.
-  Note they are named with underscores. Experiment...
+- `Unit` - This list should update after selecting a Variable and display all compatible unit types for that particular Variable (for example all "angle" type
+  measures for a direction value, as shown in the example). The default unit for the selected variable is (usually) placed at the top of the list.
 
 All the rest of the fields are as described previously.
 
+#### Request an Airplane Local Variable
+<a href="images/docs/action-request-local-var.png" target="img"><img src="images/docs/action-request-local-var.png?v1.3" /></a>
+
+Again very similar to the first action up above, but here, if you're using the WASM integration (WASimModule), you can select a Local Variable
+from a list of variables currently loaded/used on the Simulator. The list is updated automatically on various sim events (when first connecting, when a
+new airplane is loaded, or when a flight starts, for example). The list can also be refreshed manually using the
+_MSFS - Plugin -> Connect & Update -> Update Local Variables_ action.
+
+Refer to [Local Type Variables - Considerations](#local-l-type-variables---considerations) below for more details on working with "L Vars."
+
+- `Request Variable` - Simply select one of the variables in the list which you would like to request. If the variable you expect isn't shown in the list,
+  this usually means it has not been created yet on the Simulator. Local variables only exist when a simulator object (like an airplane model) creates them,
+  which only happens when that particular object (eg. airplane) is actually loaded into the simulated environment (eg. to fly it).
+
+All the rest of the fields are as described previously.
 
 #### Request a Calculated Value
-<a href="images/docs/action-request-calculated-value.png" target="img"><img src="images/docs/action-request-calculated-value.png" /></a>
+<a href="images/docs/action-request-calculated-value.png" target="img"><img src="images/docs/action-request-calculated-value.png?v1.3" /></a>
 
 OK, last one. So here you really need to be familiar with the "RPN language" at least to some degree. The simplest code will retrieve a variable value,
 but in most cases that can already be achieved more efficiently by other means (all the actions above). But you can really get creative here and use the
@@ -192,7 +237,7 @@ simulator engine as a powerful "calculator" to compute all sorts of outputs, inc
       which by default is formatted by the simulator to a "reasonable" precision, whole integer for whole numbers, and two decimals in most other cases.
     - `Formatted` - This is a whole separate topic really. The result is a formatted string based on the
       <a href="https://docs.flightsimulator.com/html/ Additional_Information/Reverse_Polish_Notation.htm#strings" target="ref">RPN String Formatting</a>
-      rules. If you can get your head around it, you can pretty much get any result you may need.
+      rules. If you can get your head around it, you can pretty much **get any result you may need, formatted any way you want**.
 - `State Name` - This is the name for the corresponding Touch Portal State (which will show up in the selected _Plugin Category_). Unlike with variables,
   there's no "natural" name for the calculated value, so you may specify one here. The name should be unique at least within the Category it is in.
 
@@ -201,11 +246,24 @@ All the rest of the fields are as described previously.
 ## Adding the State/Variable
 
 OK, now let's say you have one of the above actions set up and assigned to a button.
-- You will need to push that button on the connected TP device to actually activate it.
-- Once pushed, a new State should appear in the various Touch Portal State selectors, within the category you chose for the new State.
+- You will need to push that button on the connected TP device (Android/iOS) to actually activate it and complete the request.
+- Once pushed, a new State should appear in the various Touch Portal State selectors, within the category you chose for the new State (see screenshots below).
 - If it does _not_ appear, see [Troubleshooting](#troubleshooting) section below.
 
-<!-- [ TODO: insert screenshot ] -->
+If you are using my "States Editor" page (linked above), you should see an information or error message right there on the page. Here's an example
+after adding the "Request a Simulator Variable" example action shown above.
+
+<a href="images/docs/example-status-added-simvar.png" target="img"><img src="images/docs/example-status-added-simvar.png" /></a>
+
+Here's what Touch Portal's States list may look like after adding that variable request.
+
+<a href="images/docs/example-added-state-in-category.png" target="img"><img src="images/docs/example-added-state-in-category-40p.png" /></a>
+
+Note that in some places in TP the categories are not working properly yet. So you end up with all the States in one sub-category named "Dynamic States,"
+but at least they are sorted properly. For example:
+
+<a href="images/docs/example-added-state-dynamic-list.png" target="img"><img src="images/docs/example-added-state-dynamic-list-50p.png" /></a>
+
 
 ## Editing and Removing States
 
@@ -256,18 +314,18 @@ In the screenshot above I have specified the default config file as well as a fi
 
 ## Local ('L') Type Variables - Considerations
 
-The "L vars" are defined by aircraft developers, and as such are only loaded with the aircraft, or in some cases at times during
+Local "L Vars" are defined by aircraft developers, and as such are only loaded with the aircraft, or in some cases at times during
 operation of the aircraft (in response to some user action or event).
 
 The issue is that we can't really "request" (or set) these variables from the Simulator until they exist. So when you load your fancy
-new custom variable request file at startup with L var requests in it, they are likely to fail because they don't exist yet in the
+new custom variable request file at startup with "L" type variable requests in it, they are likely to fail because they don't exist yet in the
 sim engine.
 
-The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for L vars when either the
+The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for L vars. when either the
 airplane model changes or a new flight is loaded. So if there are any requests which failed previously, they will be attempted again.
 
-This is helpful but not perfect, because as mentioned, L vars can really be created at any time (in fact you can create your own with
-the plugin's actions as well). So also another special Action is provided which will explicitly try to re-submit any failed L var requests
+This is helpful but not perfect, because as mentioned, L vars. can really be created at any time (in fact you can create your own with
+the plugin's actions as well). So also another special Action is provided which will explicitly try to re-submit any failed L var. requests
 (it's one of the options in the _MSFS - Plugin -> Connect & Update_ Action).  You could trigger this action manually with a button or
 integrate it into some logic flow.
 
@@ -298,7 +356,7 @@ make use of that. We can even somewhat automate the loading of this file when th
     of the page being exported. The action doesn't have to do anything useful (eg. "Get line from file to value"), it just needs to reference the states config file.
     The file itself could be in any directory, but will always be exported into the `misc` subfolder of the `.tpz` archive.
 
-When the page is imported the file ends up in the user's TP config folder, in the `misc` subfolder (next to `icons`, `pages`, etc folders).
+When the page is imported the file ends up in the user's TP config folder, in the `misc` subfolder (next to `icons`, `pages`, etc. folders).
 This location is a little awkward to access (since it depends on the current Windows user name), but the plugin adds a workaround for that.
 More info on this below in the _Importing/Using Pages_ section.
 
@@ -332,7 +390,7 @@ Download: <a href="assets/buttons/MSFS_Example_LoadCustomStatesFile.tpb">MSFS_Ex
 
 The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day).
 The log files are located within the plugin's installation folder, which is in Touch Portal's configuration directory:<br />
-`C:\Users<User Name>\AppData\Roaming\TouchPortal\plugins\MSFSTouchPortalPlugin\logs` folder, where `<User Name>` is your Windows user name.
+`C:\Users<User_Name>\AppData\Roaming\TouchPortal\plugins\MSFS-TouchPortal-Plugin\logs` folder, where `<User_Name>` is your Windows user name.
 
 **If something isn't working as expected, check the log.**
 
@@ -345,6 +403,11 @@ Another way to quickly see latest log entries is by using the provided TP States
 
 Lastly, you could also monitor the _MSFS - System -> Simulator System Event_ for the `Plugin Error` event. For example you could have a button light up red
 when this event happens, so you can know to go check the log.
+
+You can see examples of the last 3 thing I describe on my "States Editor" page (mentioned at the beginning), where the last event and log line are shown
+on the blue background, and the larger log text block is shown under that.
+
+<a href="images/docs/example-log-added-simvar.png" target="img"><img src="images/docs/example-log-added-simvar.png" /></a>
 
 
 ## Editing Configuration Files Manually
