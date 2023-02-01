@@ -169,7 +169,7 @@ All these actions appear in the _MSFS - Custom States & Variables_ category.
 
 - `Update Period` - Determines how often the Simulator value is checked/updated.
     - `SimFrame` simply means "as often as possible." This is usually around the visual frame rate of the sim, but can fluctuate quite a bit.
-    - `Once` will return a value immediately but will not schedule automatic updates (there is also the _MSFS Plugin -> Update a Variable Value_ action for manual updates).
+    - `Once` will return a value immediately but will not schedule automatic updates (there is also the _MSFS Custom States & Variables -> Update a Variable Value_ action for manual updates).
     - `Second` and `Millisecond` let you specify specific intervals at which to check. The actual timing is specified in the next field, _Update Interval_.
 
 - `Update Interval` - The number of _Update Periods_ that should elapse between data updates. Default is 0, which means the data is transmitted every _Update Period_.
@@ -271,12 +271,12 @@ but at least they are sorted properly. For example:
 To edit an existing variable request, you have to re-submit the whole thing with whatever changes you want. If you change the variable name (or index,
 for Sim Vars), then it will be considered a new request (and creates a new State). Otherwise any existing State with the same name gets replaced with the new one.
 
-For removing an existing variable request there is a dedicated Action: _MSFS - Plugin -> Remove Simulator Variable_. This lets you select any existing
+For removing an existing variable request there is a dedicated Action: _MSFS - Custom States & Variables -> Remove Simulator Variable_. This lets you select any existing
 variable/State for removal.
 
 ## Saving and Loading States
 
-There are 2 actions available for this in the _MSFS - Plugin_ category. As you may expect, they save and load variable requests/State definitions to and
+There are 2 actions available for this in the _MSFS - Custom States & Variables_ category. As you may expect, they save and load variable requests/State definitions to and
 from files, respectively. Their reason for existence of hopefully fairly obvious -- you can set up all your custom States the way you like it and then
 easily save them all to a file... then simply load the file again whenever you want those variables/States again. _And_ you can load your custom
 configurations automatically whenever the plugin starts.
@@ -286,14 +286,15 @@ configurations automatically whenever the plugin starts.
 - You can choose to save either only the custom variables you have added, or all the variables/States (including the
   ones from the default _States.ini_ configuration). You may choose the latter option if you are not going to use the default file at all, but still want to
   keep some of those definitions.
-- You will need to type of paste in a file name here as well, or a full path to one. You could also use a dynamic variable value as part, or all, of the file name.
+- You will need to type of paste in a file name here, with or without a directory path. You could also use a dynamic variable value as part, or all, of the file name.<br/>
   The default file path is the "user configuration" folder, which as mentioned by default is in the current users's
   _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 
 ### Load Variable Definitions From File
-<a href="images/docs/action-load-vars.png" target="img"><img src="images/docs/action-load-vars.png" /></a>
-- You will need to type of paste in a file name here, or a full path to one. You could also use a dynamic variable value as part, or all, of the file name. The default file path is, again, the "user configuration" folder, which by default is in the current users's
-  _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
+<a href="images/docs/action-load-vars.png" target="img"><img src="images/docs/action-load-vars.png?v1.3" /></a>
+- You can type of paste a file name here, with or without a directory path. Or select a file from your file system using the `...` button.
+  Or you could also use a dynamic variable value as part, or all, of the file name/path (see example below in the [Importing & Using in Pages](#importing--using-in-pages) section).<br/>
+  The default file path is, again, the "user configuration" folder, which by default is in the current users's _AppData\Roaming\MSFSTouchPortalPlugin_ folder or can be changed in the plugin's Settings.
 - Once this action is activated, the file will be loaded and the variables/States in it will be registered. Same as in the _Editing_ section above,
   any existing variables/States with the same name will be replaced. Note that you do _not_ need to be connected to the Simulator to load definition files.
 
