@@ -10,7 +10,6 @@ to open the frequency editor keypad and let you enter a new standby frequency fo
 
 I'm describing them both here because they are related and together provide a "complete package," but ultimately these are separate entities,
 if you will, and neither is dependent on the other.
-pand This Collection!**  We need more examples and useful pages.
 
 <details open>
 <summary>Table of Contents</summary>
