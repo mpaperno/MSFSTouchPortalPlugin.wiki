@@ -21,7 +21,7 @@ If you use Discord, check out the Touch Portal server's [#msfs2020/The Sharing T
 - [Buttons](#buttons)
   - [The Connect Button](#the-connect-button)
 - [Pages](#pages)
-  - [Starter Page 1; 13 x 8 Layout](#starter-page-1-13-x-8-layout)
+  - [Starter/Example Page 1; 13 x 8 Layout](#starterexample-page-1-13-x-8-layout)
   - [Radio Stack v2; 4 x 7 Layout (phone size)](#radio-stack-v2-4-x-7-layout-phone-size)
   - [Frequency Keypad](#frequency-keypad)
   - [Page Template for Editing Custom States and Simulator Variables](#page-template-for-editing-custom-states-and-simulator-variables)
@@ -38,19 +38,21 @@ If you use Discord, check out the Touch Portal server's [#msfs2020/The Sharing T
 ## Buttons
 
 ### The Connect Button
-This is the one "everyone" is missing ;-)
-- Download: <a href="assets/buttons/MSFS_Connection_Status_button.tpb">MSFS_Connection_Status_button.tpb</a><br />
+
 <img src="assets/buttons/MSFS_Connection_Status_button.jpg"/>
+
+- Download for **MSFS** plugin: <a href="assets/buttons/MSFS_Connection_Status_button.tpb">MSFS_Connection_Status_button.tpb</a><br />
+- Download for **FSX** plugin: <a href="assets/buttons/FSX_Connection_Status_button.tpb">FSX_Connection_Status_button.tpb</a><br />
 
 ---
 ---
 ## Pages
 
-### Starter Page 1; 13 x 8 Layout
+### Starter/Example Page 1; 13 x 8 Layout
+<a href="assets/pages/MSFS_Starter_Page_1-13x8.jpg"><img src="assets/pages/MSFS_Starter_Page_1-13x8_460px.jpg" /></a>
+
 - Download for **MSFS** plugin: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a>
 - Download for **FSX** plugin: <a href="assets/pages/FSX_Starter_Page_v1-13x8.tpz">FSX_Starter_Page_v1-13x8.tpz</a>
-
-<a href="assets/pages/MSFS_Starter_Page_1-13x8.jpg"><img src="assets/pages/MSFS_Starter_Page_1-13x8_460px.jpg" /></a>
 
 ---
 ### Radio Stack v2; 4 x 7 Layout (phone size)
