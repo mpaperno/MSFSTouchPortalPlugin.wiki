@@ -47,7 +47,8 @@ This is the one "everyone" is missing ;-)
 ## Pages
 
 ### Starter Page 1; 13 x 8 Layout
-- Download: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a>
+- Download for **MSFS** plugin: <a href="assets/pages/MSFS_Starter_Page_1-13x8.tpz">MSFS_Starter_Page_1-13x8.tpz</a>
+- Download for **FSX** plugin: <a href="assets/pages/FSX_Starter_Page_v1-13x8.tpz">FSX_Starter_Page_v1-13x8.tpz</a>
 
 <a href="assets/pages/MSFS_Starter_Page_1-13x8.jpg"><img src="assets/pages/MSFS_Starter_Page_1-13x8_460px.jpg" /></a>
 
