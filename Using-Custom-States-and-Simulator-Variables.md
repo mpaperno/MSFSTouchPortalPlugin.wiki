@@ -15,27 +15,28 @@
     - [Request a Calculated Value](#request-a-calculated-value)
 - [Adding the State/Variable](#adding-the-statevariable)
 - [Editing and Removing States](#editing-and-removing-states)
+  - [Remove Simulator Variable](#remove-simulator-variable)
+  - [Clear Variable Definitions](#clear-variable-definitions)
 - [Saving and Loading States](#saving-and-loading-states)
   - [Save Variable Definitions To File](#save-variable-definitions-to-file)
   - [Load Variable Definitions From File](#load-variable-definitions-from-file)
 - [Loading Custom Definitions at Startup](#loading-custom-definitions-at-startup)
-- [Local ('L') Type Variables - Considerations](#local-l-type-variables---considerations)
+- [Input Events ('B') Type Variables - Considerations](#input-events-b-type-variables---considerations)
 - [Using Custom Definitions with TP Pages - Export / Import](#using-custom-definitions-with-tp-pages---export--import)
   - [Exporting Pages](#exporting-pages)
   - [Importing \& Using In Pages](#importing--using-in-pages)
 - [Troubleshooting](#troubleshooting)
 - [Editing Configuration Files Manually](#editing-configuration-files-manually)
-- [Future Direction](#future-direction)
+- [WASimUI Editor - New!](#wasimui-editor---new)
 <!--/TOC-->
 </details>
 
 ## Background - or "Why?"
 
 MSFS has thousands of points of data (variables) which can be accessed via various means. Most common are the
-"<a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variables.htm" target="ref">Simulation Variables</a>"
-or Sim Vars, but with the addition of WASM module integration, many other
-<a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm#Types" target="ref">variable types</a>
-are available also (such as the ubiquitous "Local" variables), as well as values calculated using the simulator engine.
+"<a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variables.htm" target="ref">Simulation Variables</a>" or Sim Vars,
+but there are many other <a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm#Types" target="ref">variable types</a>
+available also (such as the ubiquitous "Local" variables), as well as values calculated using the simulator engine.
 
 **To get _any_ of these values into Touch Portal for using in our pages, they must first be "requested" from the Simulator.** What this means
 in practical terms is that we have to tell "the system" which variables/data we're interested in seeing. Then, whenever the data we want to see
@@ -66,6 +67,8 @@ all 4 "involved parties" (the simulator, this plugin, Touch Portal desktop app, 
 **So, the point of this exercise is to customize which data points, variables/States, you may actually need, and how to go about getting them consistently with the
 least amount of repetition and work.**
 
+
+---
 ## State Configuration Files
 
 We'll get back to this topic in more detail, but what is important to know overall is that this plugin loads all variable requests/States from simple
@@ -82,14 +85,18 @@ explains the meaning of each parameter in comments at the top. If you're familia
 Custom configuration files can be specified in the <a href="https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/DOCUMENTATION.MD#plugin-settings" target="ref">plugin's Settings</a>,
 where one can also provide the path to these files (default is in the current users's _AppData\Roaming\MSFSTouchPortalPlugin_ folder).
 
+The [WASimUI Editor](#wasimui-editor---new) can be used to edit configuration files using a graphical interface.
+
 **Note** It is **not recommended** to edit the default States.ini file included with the plugin. It will work, but this file will get overwritten the next time the plugin
 is updated.
 
+
+---
 ## Creating New States
 
 The plugin provides a number of Actions (in the _MSFS - Custom States & Variables_ category) for creating/editing/deleting/saving/loading custom variable requests.
 Now it should be said up-front that the user interface available within Touch Portal for Actions is... let's say limited.
-I've done the best I could with what is available, but it certainly doesn't compare to what I would expect from a user-friendly editor UI/UX.
+I've done the best I could with what is available, but it certainly doesn't compare to what I would expect from a user-friendly editor UI/UX (see [WASimUI Editor](#wasimui-editor---new) section below for something more like that).
 Especially since to actually activate anything you need to use the connected device to push a button.
 That said, it _is_ possible to do all the editing from within TP.
 
@@ -128,9 +135,15 @@ All these actions appear in the _MSFS - Custom States & Variables_ category.
 #### Request a Named Variable
 <a href="images/docs/action-request-named-var.png" target="img"><img src="images/docs/action-request-named-var.png?v1.3" /></a>
 
-- `Variable Type` - As mentioned in the introduction, MSFS uses many variable types. The most commonly used are the "SimVar" ("A") types.
-  These are also the only type supported by the native _SimConnect_ API.
+- `Variable Type` - As mentioned in the introduction, MSFS uses many variable types. The most commonly used are the "SimVar" ("A") types otherwise known
+  as simply "Simulator Variables" in the flight simulator documentation. "Local" ('L') type variables are increasingly used in MSFS, but there is usually
+  no reference documentation for what they mean. "Input Event" ('B') types are brand new in MSFS SU13 and still partially experimental.
+
+  These three types, 'A', 'B', and 'L', are also the only type supported by the native _SimConnect_ API.
   **Using any other variable type requires `WASimModule` WASM extension installed on the sim.**<br/>
+  Also refer to [Input Event Type Variables - Considerations](#input-events-b-type-variables---considerations) below for more details on working with 'B' types.
+
+
   Describing each type of variable and how to use them specifically is beyond the scope of these instructions (refer to MSFS SDK docs, HubHop, forums,
   ask for help, etc). The most commonly used types are "A" and "L".<br/>
 
@@ -213,8 +226,6 @@ from a list of variables currently loaded/used on the Simulator. The list is upd
 new airplane is loaded, or when a flight starts, for example). The list can also be refreshed manually using the
 _MSFS - Plugin -> Connect & Update -> Update Local Variables_ action.
 
-Refer to [Local Type Variables - Considerations](#local-l-type-variables---considerations) below for more details on working with "L Vars."
-
 - `Request Variable` - Simply select one of the variables in the list which you would like to request. If the variable you expect isn't shown in the list,
   this usually means it has not been created yet on the Simulator. Local variables only exist when a simulator object (like an airplane model) creates them,
   which only happens when that particular object (eg. airplane) is actually loaded into the simulated environment (eg. to fly it).
@@ -244,6 +255,8 @@ simulator engine as a powerful "calculator" to compute all sorts of outputs, inc
 
 All the rest of the fields are as described previously.
 
+
+---
 ## Adding the State/Variable
 
 OK, now let's say you have one of the above actions set up and assigned to a button.
@@ -266,14 +279,30 @@ but at least they are sorted properly. For example:
 <a href="images/docs/example-added-state-dynamic-list.png" target="img"><img src="images/docs/example-added-state-dynamic-list-50p.png" /></a>
 
 
+---
 ## Editing and Removing States
-
 To edit an existing variable request, you have to re-submit the whole thing with whatever changes you want. If you change the variable name (or index,
 for Sim Vars), then it will be considered a new request (and creates a new State). Otherwise any existing State with the same name gets replaced with the new one.
 
-For removing an existing variable request there is a dedicated Action: _MSFS - Custom States & Variables -> Remove Simulator Variable_. This lets you select any existing
-variable/State for removal.
+### Remove Simulator Variable
+<a href="images/docs/action-remove-var.png" target="img"><img src="images/docs/action-remove-var.png" /></a>
 
+For removing an existing variable request there is a dedicated Action: _MSFS - Custom States & Variables -> Remove Simulator Variable_.
+This lets you select any single existing variable/State for removal.
+
+### Clear Variable Definitions
+<a href="images/docs/action-clear-vars.png" target="img"><img src="images/docs/action-clear-vars.png" /></a>
+
+This action allows removing multiple definitions at once. The set of variables to remove is specified in the first choice selection.
+- `All` means literally to clear out all variable requests altogether.
+- `Custom` means to remove all variable requests _except_ those that are included with the plugin by default (loaded from the "States.ini" file).
+- `Loaded From Selected File` will work if a variable definition was actually loaded from the given file (see below about files).
+  If a loaded request is later edited via the TP actions, for example, it no longer counts as being loaded from a file.
+- `Of Selected Type` lets you select a variable type, like 'A', 'L', 'B', etc, to remove all requests for that type. This can be especially useful for 'B' and 'L' variables
+  which are usually model-specific anyway.
+
+
+---
 ## Saving and Loading States
 
 There are 2 actions available for this in the _MSFS - Custom States & Variables_ category. As you may expect, they save and load variable requests/State definitions to and
@@ -299,6 +328,7 @@ configurations automatically whenever the plugin starts.
   any existing variables/States with the same name will be replaced. Note that you do _not_ need to be connected to the Simulator to load definition files.
 
 
+---
 ## Loading Custom Definitions at Startup
 <a href="images/docs/settings-config-files.png" target="img"><img src="images/docs/settings-config-files.png" /></a>
 
@@ -314,28 +344,29 @@ In the screenshot above I have specified the default config file as well as a fi
 - From the above point you can infer that the order of the files being loaded could be important. For example to have custom requests override any
   default ones for the same variable, they would have to be loaded after the defaults (as would be the case in the screenshot above).
 
-## Local ('L') Type Variables - Considerations
 
-Local "L Vars" are defined by aircraft developers, and as such are only loaded with the aircraft, or in some cases at times during
-operation of the aircraft (in response to some user action or event).
+---
+## Input Events ('B') Type Variables - Considerations
 
-The issue is that we can't really "request" (or set) these variables from the Simulator until they exist. So when you load your fancy
-new custom variable request file at startup with "L" type variable requests in it, they are likely to fail because they don't exist yet in the
-sim engine.
+Input Events ('B' variables) are defined by aircraft developers, and as such are only loaded with the aircraft and only exist in the system when
+the current aircraft uses them.  Some Input Events are fairly common across a range of aircraft types (eg. single piston), while others can be
+completely unique to a particular model.
 
-The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for L vars. when either the
-airplane model changes or a new flight is loaded. So if there are any requests which failed previously, they will be attempted again.
+The issue is that we can't request (or set) these variables from the Simulator until they exist. So any requests for these variables will fail
+until a loaded model is actually using them.  Trying to set these event values will also fail, but usually that is more obvious for the user.
 
-This is helpful but not perfect, because as mentioned, L vars. can really be created at any time (in fact you can create your own with
-the plugin's actions as well). So also another special Action is provided which will explicitly try to re-submit any failed L var. requests
-(it's one of the options in the _MSFS - Plugin -> Connect & Update_ Action).  You could trigger this action manually with a button or
-integrate it into some logic flow.
+The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for'B' varsiables when the
+airplane model changes. So if there are any requests which failed previously, they will be attempted again.
+
+There is also an Action provided which will explicitly try to re-submit any failed 'B' var. requests. It's one of the options in the
+_MSFS - Plugin -> Connect & Update_ Action).  You could trigger this action manually with a button or integrate it into some logic flow.
 
 Also keep in mind you could use the "Load Variables From File" action as part of some event logic flow to load variable requests as needed.
 There is also an Action provided to clear out existing requests/states, either just your custom ones or all of them
 (it is also one of the _Connect & Update_ Action options).
 
 
+---
 ## Using Custom Definitions with TP Pages - Export / Import
 
 Sometimes it is desirable to use specific variable requests for certain Touch Portal pages, for example when setting up a page (or set of pages)
@@ -388,6 +419,7 @@ the file on demand when pressed.
 Download: <a href="assets/buttons/MSFS_Example_LoadCustomStatesFile.tpb">MSFS_Example_LoadCustomStatesFile.tpb</a>
 
 
+---
 ## Troubleshooting
 
 The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day).
@@ -412,6 +444,7 @@ on the blue background, and the larger log text block is shown under that.
 <a href="images/docs/example-log-added-simvar.png" target="img"><img src="images/docs/example-log-added-simvar.png" /></a>
 
 
+---
 ## Editing Configuration Files Manually
 
 Just to come back around to this, the configuration files which hold all this data are plain text and easily editable. They consist of blocks, each defining
@@ -441,17 +474,22 @@ StringFormat = "F1"
 DeltaEpsilon = 0.09
 ```
 
-## Future Direction
-I think the most flexible solution would be to have a separate desktop application for selecting/configuring/saving variable requests to custom state configuration
-files. This application could also let you see the actual results while testing the requests, which is usually the most time consuming part anyway (and using TP as the interface
-makes it take rather longer than necessary).
+---
+## WASimUI Editor - New!
 
-Let me know if something like that would be interesting, or not necessary (eg. editing files manually or using TP is good enough).
+My [WASimCommander](https://github.com/mpaperno/WASimCommander) project includes a user interface (UI) originaly meant for testing, but has proven to be a very useful tool
+on its own. It allow getting and setting all variable types, triggering key events, and also "Data Request" subscriptions which are idential to the "custom variable requests"
+I've described above. This is a great way to test first before trying to use variables or events in buttons/pages, and can save a lot of time.
 
-One partial solution which I can offer now, especially if you're already using my `WASimModule` for this plugin, is to head over to the
-[WASimCommander](https://github.com/mpaperno/WASimCommander) project and [download](https://github.com/mpaperno/WASimCommander/releases)
-the `WASimUI` desktop application. This will let you fully explore all the available variables, test requests with real-time results, and more.
-You could then manually "transfer" what you found to TP States.
+As of v1.2 the UI can also import and export custom variable rquests in the INI file format this plugin uses (as described just above). INI files can be loaded
+using the "Load" button, and exported using the "Save" button under the Data Requests table (see screenshot on left).  The "Save" button has an option to bring up a new window
+where variable requests can be edited before saving (on the right in the screenshots below).
+
+Hdead over to the project's [Releases page](https://github.com/mpaperno/WASimCommander/releases) and download the latest `WASimUI` zip file.  The UI requires
+the `WASimModule` simulator expansion as well, the same one you may already be using for this plugin.
 
 <br/><br/>
-<p align="center"><a href="https://raw.githubusercontent.com/wiki/mpaperno/WASimCommander/images/gui/wasimui-dark-new-v1005.png" target="img"><img src="images/docs/wasimui-dark-new-v1005-60pct.png" style="width: 60%; height: 100%;" /></a></p>
+<p align="center">
+<a href="images/docs/wasimui-dark-v120.png" target="img"><img src="images/docs/wasimui-dark-v120-50p.png"/></a> &nbsp;
+<a href="images/docs/wasimui-export.png" target="img"><img src="images/docs/wasimui-export-50p.png"/></a>
+</p>
