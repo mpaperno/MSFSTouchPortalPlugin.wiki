@@ -355,7 +355,7 @@ completely unique to a particular model.
 The issue is that we can't request (or set) these variables from the Simulator until they exist. So any requests for these variables will fail
 until a loaded model is actually using them.  Trying to set these event values will also fail, but usually that is more obvious for the user.
 
-The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for'B' varsiables when the
+The plugin tries to mitigate this problem, somewhat, by automatically trying to re-submit any requests for'B' variables when the
 airplane model changes. So if there are any requests which failed previously, they will be attempted again.
 
 There is also an Action provided which will explicitly try to re-submit any failed 'B' var. requests. It's one of the options in the
@@ -424,7 +424,8 @@ Download: <a href="assets/buttons/MSFS_Example_LoadCustomStatesFile.tpb">MSFS_Ex
 
 The plugin logs errors and warnings to a plain-text file. 7 days worth of logs are kept by default (a new file is started for each day).
 The log files are located within the plugin's installation folder, which is in Touch Portal's configuration directory:<br />
-`C:\Users<User_Name>\AppData\Roaming\TouchPortal\plugins\MSFS-TouchPortal-Plugin\logs` folder, where `<User_Name>` is your Windows user name.
+`C:\Users\<User_Name>\AppData\Roaming\TouchPortal\plugins\MSFS-TouchPortal-Plugin\logs` <br />
+where `<User_Name>` is your Windows user name.
 
 **If something isn't working as expected, check the log.**
 
@@ -455,10 +456,6 @@ so in many cases there are just a few lines of definition per variable/State.
 All this to say that once you get "comfortable" with the system, it may be worth taking a look at the files and find that especially making small changes is much
 easier than through the TP Actions "interface."
 
-As mentioned, all the parameters and their possible values are documented at the top of
-<a href="https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/MSFSTouchPortalPlugin/Configuration/States.ini" target="ref">included States.ini file</a>
-which of course also has a bunch of examples as well.
-
 Here's the example I've been using so far of the `ADF RADIAL:1` variable request shown in "Request a Simulator Variable" example action, above,
 but in "configuration file INI format":
 
@@ -474,14 +471,163 @@ StringFormat = "F1"
 DeltaEpsilon = 0.09
 ```
 
+Check out details about each parameter under the collapsable heading below. These are also documented in the
+<a href="https://github.com/mpaperno/MSFSTouchPortalPlugin/blob/next/MSFSTouchPortalPlugin/Configuration/States.ini" target="ref">included States.ini file</a>
+which of course has more examples.
+
+<details><summary>INI File Parameter Details</summary>
+
+Configuration file for specifying SimConnect variables which will be available as Touch Portal states.<br>
+Standard .ini file format:
+- `#` and `;` chars start a comment.
+- Trailing (in-line) comments are allowed.
+- Blank lines are ignored.
+- Spaces around key=value = signs are optional.
+- String values with spaces or comment chars _must_ be quoted.
+
+**Description of each possible parameter (some are required, others have reasonable default values):**
+
+<table>
+<tr><th nowrap>Property with Example</th><th>Description</th></tr>
+
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> [RPMN1Engine1]</td>
+<td>
+<b>Required</b>.
+Unique ID string for this state (this will be used as the last part of the Touch Portal State ID).
+Must be unique among all other variable requests.
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> CategoryId = Engine</td>
+<td>
+<b>Required</b>.
+The category ID this state will be sorted into in Touch Portal selectors. Must be a known category ID from ones shown below.<br>
+Available categories:
+
+    AutoPilot
+    Camera
+    Communication
+    Electrical
+    Engine
+    Environment
+    Failures
+    FlightInstruments
+    FlightSystems
+    Fuel
+    Miscellaneous
+    SimSystem
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> VariableType = A</td>
+<td>
+The variable type designator, as per <a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm">MSFS RPN docs</a> (mostly).<br>
+One of:
+
+    A (default, SimVar), B, C, E, L, M, P, R, Z  (standard RPN types)
+    T - for Token variables
+    Q - for calculator code
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> Name = "RPM - Engine 1"</td>
+<td><b>Required</b>. Descriptive name for this state, shown in Touch Portal and maybe other UI.</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> SimVarName = "ENG N1 RPM:1"</td>
+<td>
+<b>Required</b>.
+Name of corresponding Simulator variable _or_ the calculator code to execute for 'Q' types.<br>
+Indexed SimVars must include the index number in the name, after a colon (:) character (as in the example).
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> Unit = "percent"</td>
+<td>
+Expected SimConnect unit type name for this SimVar. Default is 'number'. <br>
+'A' (SimVar) and a few other variable types ('E') will return values in the specified units.
+This is generally the text shown in "Units" column of MSFS SDK Simulator Variables reference, though the officially recognized unit names are listed in
+<a href="https://docs.flightsimulator.com/html/Programming_Tools/SimVars/Simulation_Variable_Units.htm">Simulator Variable Units</a>.<br>
+This field is ignored for 'Q' (calculator code) type requests.<br>
+Some common ones:
+
+    Bool, knots, feet, degrees, radians, percent, percent over 100, MHz, string
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> CalcResultType = Double</td>
+<td>For 'Q' (calculated) type variables only (for which it is required), specifies the expected result type.<br>
+One of:
+
+    Double
+    Integer
+    String
+    Formatted
+
+The "Formatted" type uses special <a href="https://docs.flightsimulator.com/html/Additional_Information/Reverse_Polish_Notation.htm#strings">RPN string formatting language</a>
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> DefaultValue = "0"</td>
+<td>Default value when no data has been received from Simulator. Optional, default is blank.</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> StringFormat = "0.0#"</td>
+<td>
+How to format the value for display. Optional, default is no special formatting, just show the value as-is.<br>
+Formatting string references:
+
+  - https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings
+  - https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> UpdatePeriod = Millisecond</td>
+<td>Determines how often the Simulator value is checked/updated. Optional, default is SimFrame.<br>
+Must be one of the following:
+
+    Never, Once, SimFrame, Second, Millisecond, Default (same as SimFrame)
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> UpdateInterval = 100</td>
+<td>
+The number of <tt>UpdatePeriod</tt> events that should elapse between data updates. Optional, default is 0, which means the data is transmitted every <tt>UpdatePeriod</tt>.
+Note that when <tt>UpdatePeriod = Millisecond</tt>, there is an effective minimum of ~25ms.
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> DeltaEpsilon = 0.009</td>
+<td>
+Only report change if it is greater than the value of this parameter. Optional, default is 0.0 which will report all changes.
+
+For example for unit "percent over 100" (value range of 0.0 - 1.0), to detect fractional changes the epsilon value needs to be 0.0009 or smaller.
+
+**This property is only useful for decimal (floating-point, non-integer) numberic values.**  See description of `Delta Epsilon` property in the action descriptions above.
+</td>
+</tr>
+<tr>
+<td style="font-family: monospace;" valign="top" nowrap> SimVersion = "12"</td>
+<td>
+Minimum simulator version required for this variable. This is the version reported by SimConnect when connecting to the simulator (not the version shown in the game itself).
+This can be any part of the full version, for example "11" to match any MSFS 2020 and higher, or "11.0.23112" to match 2020 SU12 and above.
+
+FS-X versions start with "10", FS-20 with "11" and FS-24 with "12".
+
+For more specific version info check the initial SimConnect connection message in the plugin's log file.
+</td>
+</tr>
+</table>
+
+</details>
+
 ---
 ## WASimUI Editor - New!
 
-My [WASimCommander](https://github.com/mpaperno/WASimCommander) project includes a user interface (UI) originaly meant for testing, but has proven to be a very useful tool
-on its own. It allow getting and setting all variable types, triggering key events, and also "Data Request" subscriptions which are idential to the "custom variable requests"
+My [WASimCommander](https://github.com/mpaperno/WASimCommander) project includes a user interface (UI) originally meant for testing, but has proven to be a very useful tool
+on its own. It allow getting and setting all variable types, triggering key events, and also "Data Request" subscriptions which are identical to the "custom variable requests"
 I've described above. This is a great way to test first before trying to use variables or events in buttons/pages, and can save a lot of time.
 
-As of v1.2 the UI can also import and export custom variable rquests in the INI file format this plugin uses (as described just above). INI files can be loaded
+As of v1.2 the UI can also import and export custom variable requests in the INI file format this plugin uses (as described just above). INI files can be loaded
 using the "Load" button, and exported using the "Save" button under the Data Requests table (see screenshot on left).  The "Save" button has an option to bring up a new window
 where variable requests can be edited before saving (on the right in the screenshots below).
 
