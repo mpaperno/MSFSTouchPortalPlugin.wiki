@@ -4,7 +4,7 @@ This plugin provides tools for Touch Portal macro launcher software to build two
 
 For further documentation, please see https://github.com/mpaperno/MSFSTouchPortalPlugin/wiki
 
-This documentation generated for plugin v1.6.0.0
+This documentation generated for plugin v1.6.1.0
 
 ---
 
@@ -160,7 +160,7 @@ Enter zero (0) to disable sending any log entries. Maximum value is 50.
 ### Plugin
 <details><summary><sub>Click to expand</sub></summary>
 
-[Actions](#plugin-actions) | [Connectors](#plugin-connectors) | [States](#plugin-states)
+[Actions](#plugin-actions) | [Connectors](#plugin-connectors) | [States](#plugin-states) | [Events](#plugin-events)
 
 <a id='plugin-actions'></a>
 
@@ -237,12 +237,66 @@ Feedback From Category: <ul type='none' style='color:SelectedItemText; backgroun
 | LoadedStateConfigFiles |  | List of currently loaded state configuration file(s). | string |  |  |
 | LogMessages |  | Most recent plugin log messages. | string |  |  |
 | UserConfigFilesPath |  | Plugin configuration files path. | string |  |  |
-| CurrentTouchPortalPage |  | The current device Touch Portal page name. | string |  |  |
+| RunningState |  | Plugin running state (stopped/starting/started) | string |  | stopped |
+| WasmStatus |  | Status of WASM module (unknown/undetected/disconnected/connected) | string |  | unknown |
 | ActionRepeatInterval |  | The current Held Action Repeat Rate (ms) | millisecond |  | 450 |
 | EntryVersion |  | The loaded entry.tp plugin version number. | number |  | 0 |
+| CurrentTouchPortalPage |  | The most recently loaded Touch Portal page name. | string |  |  |
 | RunningVersion |  | The running plugin version number. | number |  | 0 |
 | Connected |  | The status of SimConnect (true/false/connecting) | string |  | false |
 | TouchPortalConfigPath |  | Touch Portal configuration files path. | string |  |  |
+
+
+<a id='plugin-events'></a>
+
+#### Events
+
+<table>
+<tr valign='bottom'><th>Name</th><th>Details</th></tr>
+<tr valign='top'><td>Plugin Message Event</td><td>When the plugin sends an important informational message<p> <details style='display:inline;'><summary>Local States</summary>
+<table><thead><th>State ID</th><th>State Name</th></thead>
+<tr><td>FSX.PluginMessageEvent.Type</td><td>Event Type (PluginInfo, PluginError, SimError)</td></tr>
+<tr><td>FSX.PluginMessageEvent.Message</td><td>Event Message</td></tr></table></details></p>
+<hr>
+<p>This event is emitted when the plugin logs an informative message. This could be an error, warning, or simply informational. These are the same messages as contained in the 'Most recent plugin log messages' State, but arrive individually.<br>
+<li><tt>Type</tt> - source and severity of the message; Can be one of <tt>PluginInfo</tt>, <tt>PluginError</tt>, or <tt>SimError</tt>.<br></li>
+
+<li><tt>Message</tt> - the message text.</li>
+</p>
+</td>
+</tr>
+<tr valign='top'><td>Simulator Connection Change</td><td>When simulator connection status changes<p> <details style='display:inline;'><summary>Local States</summary>
+<table><thead><th>State ID</th><th>State Name</th></thead>
+<tr><td>FSX.SimConnectionEvent.Status</td><td>Status (disconnected/connecting/connected)</td></tr></table></details></p>
+<hr>
+<p>This event is emitted when connection to the simulator changes. Using this event is an alternative to watching the 'The status of SimConnect' State for changes, or using the individual event types in 'Simulator System Event'.<br>
+<li><tt>Status</tt> - the current simulator connection status, which can be one of <tt>disconnected</tt>, <tt>connecting</tt>, or <tt>connected</tt>.</li>
+</p>
+</td>
+</tr>
+<tr valign='top'><td>Touch Portal Device Page Change</td><td>When the current page on a Touch Portal device changes<p> <details style='display:inline;'><summary>Local States</summary>
+<table><thead><th>State ID</th><th>State Name</th></thead>
+<tr><td>FSX.PageChangeEvent.PageName</td><td>New Page Name</td></tr>
+<tr><td>FSX.PageChangeEvent.PreviousPage</td><td>Previous Page Name</td></tr>
+<tr><td>FSX.PageChangeEvent.DeviceName</td><td>Device Name</td></tr>
+<tr><td>FSX.PageChangeEvent.DeviceId</td><td>Device ID</td></tr>
+<tr><td>FSX.PageChangeEvent.DeviceIP</td><td>Device IP Address</td></tr></table></details></p>
+<hr>
+<p>This event is emitted when the plugin detects a new page has been loaded on a Touch Portal device. The local states contain the new and previous page names and information about the device, all forwarded from the original Touch Portal notification the plugin received.<br>
+<li><tt>New Page Name</tt> - Name of the page that was loaded, including the full folder path, if any.<br></li>
+
+<li><tt>Previous Page Name</tt> - Name of the page that was unloaded, including any folder path.<br></li>
+
+<li><tt>Device Name</tt> - Name of the TP device on which the page was loaded.<br></li>
+
+<li><tt>Device ID</tt> - ID of the TP device on which the page was loaded.<br></li>
+
+<li><tt>Device IP Address</tt> - IP Address of the TP device on which the page was loaded.<br></li>
+
+</p>
+</td>
+</tr>
+</table>
 
 
 </details>
@@ -1140,6 +1194,7 @@ in Value Range: <span style='color:SelectedItemText; background-color:SelectedIt
 | AtcModel | ATC MODEL | Model of aircraft used by ATC | string |  |  |
 | SimSystemEvent |  | Most recent Simulator System Event name. | string |  |  |
 | SimPauseState |  | Simulator Pause State Flag(s) (OFF|FULL|ACTIVE|SIM) | flags |  |  |
+| SimVersion |  | Simulator Version (10/11/12) | number |  | 0 |
 | SimulationRate | SIMULATION RATE | The current simulation rate | number |  |  |
 | AtcType | ATC TYPE | Type of aircraft used by ATC | string |  |  |
 
@@ -1149,8 +1204,8 @@ in Value Range: <span style='color:SelectedItemText; background-color:SelectedIt
 #### Events
 
 <table>
-<tr valign='bottom'><th>Name</th><th>Id</th><th nowrap>Evaluated State Id</th><th>Format</th></tr>
-<tr valign='top'><td>Simulator System Event</td><td>SimSystem.Event.SimSystemEvent</td><td>SimSystem.State.SimSystemEvent</td><td>On Simulator Event  &nbsp;<details style='display:inline;'><summary>[ select ]</summary>
+<tr valign='bottom'><th>Name</th><th>Details</th></tr>
+<tr valign='top'><td>Simulator System Event</td><td>On Simulator Event  &nbsp;<details style='display:inline;'><summary>[ select ]</summary>
 <ul><li><b>Connecting</b> - Upon every connection attempt to the Simulator.</li>
 <li><b>Connected</b> - Upon successful connection to the Simulator.</li>
 <li><b>Disconnected</b> - Upon disconnection from the Simulator.</li>
@@ -1164,9 +1219,9 @@ in Value Range: <span style='color:SelectedItemText; background-color:SelectedIt
 <li><b>Flight Started</b> - The simulator is running. Typically the user is actively controlling the aircraft on the ground or in the air. However, in some cases additional pairs of SimStart/SimStop events are sent. For example, when a flight is reset the events that are sent are SimStop, SimStart, SimStop, SimStart.</li>
 <li><b>Flight Stopped</b> - The simulator is not running. Typically the user is loading a flight, navigating the shell or in a dialog.</li>
 <li><b>Flight Toggled</b> - When the flight changes between running and not.</li>
-<li><b>Aircraft Loaded</b> - When the aircraft flight dynamics file is changed. These files have a .AIR extension. The filename is sent in the SimSystemEventData state value.</li>
 <li><b>Crashed</b> - When the user aircraft crashes.</li>
 <li><b>Crash Reset</b> - When the crash cut-scene has completed.</li>
+<li><b>Aircraft Loaded</b> - When the aircraft flight dynamics file is changed. These files have a .AIR extension. The filename is sent in the SimSystemEventData state value.</li>
 <li><b>Flight Loaded</b> - When a flight is loaded. Note that when a flight is ended, a default flight is typically loaded, so these events will occur when flights and missions are started and finished. The filename of the flight loaded is sent in the SimSystemEventData state value.</li>
 <li><b>Flight Saved</b> - When a flight is saved correctly. The filename of the flight saved is sent in the SimSystemEventData state value.</li>
 <li><b>Flight Plan Activated</b> - When a new flight plan is activated. The filename of the activated flight plan is sent in the SimSystemEventData state value.</li>
@@ -1174,7 +1229,21 @@ in Value Range: <span style='color:SelectedItemText; background-color:SelectedIt
 <li><b>Position Changed</b> - When the user changes the position of their aircraft through a dialog or loading a flight.</li>
 <li><b>Sound Toggled</b> - When the master sound switch is changed.</li>
 <li><b>View 3D Cockpit</b> - When the view changes to the 3D virtual cockpit view.</li>
-<li><b>View External</b> - When the view changes to an external view.</li></ul></details></td></tr>
+<li><b>View External</b> - When the view changes to an external view.</li></ul></details></td>
+</tr>
+<tr valign='top'><td>Simulator System Filename Event</td><td>When the simulator sends a system event containing a file name<p> <details style='display:inline;'><summary>Local States</summary>
+<table><thead><th>State ID</th><th>State Name</th></thead>
+<tr><td>FSX.SimFilenameEvent.Type</td><td>Event Type (AircraftLoaded/FlightLoaded/FlightSaved/FlightPlanActivated)</td></tr>
+<tr><td>FSX.SimFilenameEvent.Filename</td><td>File Name</td></tr></table></details></p>
+<hr>
+<p>This event is emitted in response to any simulator system event which has an associated file name, such as when loading aircraft, flights, or flight plans.It has two local states which describe the event and contain the file name.<br>
+Using this event is an alternative to the "Simulator System Event" where the file name is delivered as a separate state value (with possible timing issues).<br>
+<li><tt>Event Type</tt> - Type of simulator system event; Can be one of: <tt>AircraftLoaded</tt>, <tt>FlightLoaded</tt>, <tt>FlightSaved</tt>, or <tt>FlightPlanActivated</tt>.<br></li>
+
+<li><tt>File Name</tt> - The name of the file being loaded/saved/activated.</li>
+</p>
+</td>
+</tr>
 </table>
 
 
