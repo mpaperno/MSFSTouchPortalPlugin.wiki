@@ -4,7 +4,7 @@ This plugin provides tools for Touch Portal macro launcher software to build two
 
 For further documentation, please see https://github.com/mpaperno/MSFSTouchPortalPlugin/wiki
 
-This documentation generated for plugin v1.6.1.0
+This documentation generated for plugin v1.6.2.0
 
 ---
 
